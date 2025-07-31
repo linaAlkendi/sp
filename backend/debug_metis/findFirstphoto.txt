@@ -1,0 +1,479 @@
+You are using BardAnswerService.
+Model routing decision: [LlmR] beyond_api_v4s__rev23_fiercefalcon_32k_prefill (MaybeStreamPlannerResponse for plan_step 0)
+Model routing decision: [LlmR] beyond_api_v4s__rev23_fiercefalcon_32k_prefill (MaybeStreamPlannerResponse for plan_step 0)
+Model ID: pcontext_free_0p_fast_aggressive_retrieval_sprint
+Response source: RESPONSE_SOURCE_AGENT_RUNTIME_FRAMEWORK
+Image Generation User Query Classifier Metadata:
+Step 0
+code_response:
+```
+print(google_photos_ask.search(query = "first photo from 2026"))
+```
+
+code_output:
+
+
+error:
+status_code: 	 GOOGLE_PHOTOS_ACCOUNT_NOT_ONBOARDED
+tool_consent_missing_payload {
+  tool_name: "google_photos_ask"
+  tool_display_name: "Google Photos"
+  tool_display_description: "Get personalized insights based on your Photos. Find photos of a person, place, moment, and more."
+  tool_logo_uri: "https://www.gstatic.com/images/branding/product/1x/photos_2025_64dp.png"
+}
+
+
+reagent_trace {
+  chosen_final_response: true
+  tool_selector_trace {
+    tool_selector_input_tools: "generic_calendar"
+    tool_selector_input_tools: "google_hotels"
+    tool_selector_input_tools: "video_generation"
+    tool_selector_input_tools: "google_maps"
+    tool_selector_input_tools: "workspace"
+    tool_selector_input_tools: "youtube_music"
+    tool_selector_input_tools: "scheduler"
+    tool_selector_input_tools: "google_photos_ask"
+    tool_selector_input_tools: "generic_reminders"
+    tool_selector_input_tools: "google"
+    tool_selector_input_tools: "maps_local"
+    tool_selector_input_tools: "photo_edit"
+    tool_selector_input_tools: "question_retrieval"
+    tool_selector_input_tools: "mathsolver"
+    tool_selector_input_tools: "google_flights"
+    tool_selector_input_tools: "notes_and_lists"
+    tool_selector_input_tools: "youtube"
+    tool_selector_input_tools: "image_generation"
+    tool_selector_input_tools: "data_analysis"
+    tool_selector_input_tools: "gemkick_corpus"
+    tool_selector_input_tools: "browsing"
+    tool_selector_input_tools: "content_fetcher"
+    tool_selector_input_tools: "file_content_fetcher"
+    tool_selector_input_tools: "image_retrieval"
+    tool_selector_input_tools: "maps_navigation"
+    tool_selector_input_tools: "personal_context"
+    tool_selector_input_tools: "audio_gen"
+    tool_selector_predictions: "google_photos_ask"
+    tool_selector_predictions: "image_retrieval"
+    tool_selector_raw_output: "samsung_gallery,google_photos_ask,image_retrieval"
+    tool_selector_model_response_overwrite {
+      tool_names: "samsung_gallery"
+      tool_names: "google_photos_ask"
+      tool_names: "image_retrieval"
+      matching_model_response_tool_names: "google_photos_ask"
+      operation: OPERATION_OVERWRITE
+    }
+    predicted_gaa_disabled_tools: false
+    agency_trace {
+      rejection_reason: "Not calling Agent: disabled by configuration."
+    }
+  }
+  confirmation_classifier_trace {
+  }
+  extensions_search_tool_selector_trace {
+  }
+  agency_trace {
+    rejection_reason: "Not calling EAC Agent: disabled by configuration."
+  }
+}
+tool_log {
+  python_payload {
+    python_payload: "print(google_photos_ask.search(query = \"first photo from 2026\"))"
+  }
+  trace {
+    executions {
+      tool_name: "google_photos_ask"
+      method_name: "search"
+      params {
+        fields {
+          key: "query"
+          value {
+            string_value: "first photo from 2026"
+          }
+        }
+      }
+      execution_error: "status_code: 	 GOOGLE_PHOTOS_ACCOUNT_NOT_ONBOARDED\ntool_consent_missing_payload {\n  tool_name: \"google_photos_ask\"\n  tool_display_name: \"Google Photos\"\n  tool_display_description: \"Get personalized insights based on your Photos. Find photos of a person, place, moment, and more.\"\n  tool_logo_uri: \"https://www.gstatic.com/images/branding/product/1x/photos_2025_64dp.png\"\n}\n"
+      json_params: "{\"query\":\"first photo from 2026\"}"
+      json_output: ""
+      manifest_version: 6
+    }
+  }
+  output: ""
+  error: "status_code: 	 GOOGLE_PHOTOS_ACCOUNT_NOT_ONBOARDED\ntool_consent_missing_payload {\n  tool_name: \"google_photos_ask\"\n  tool_display_name: \"Google Photos\"\n  tool_display_description: \"Get personalized insights based on your Photos. Find photos of a person, place, moment, and more.\"\n  tool_logo_uri: \"https://www.gstatic.com/images/branding/product/1x/photos_2025_64dp.png\"\n}\n"
+  exit_status: 0
+  block_type: CODE_BLOCK
+  react_agent_status_code: 73
+  tool_sensitivity_trace {
+    tool_sensitivity_debug_info {
+      sensitivity_check_input: "\"find first photo from this year\""
+      is_sensitive: false
+      parameter_type: USER_QUERY_TEXT
+      is_u18: false
+      filter_reason: "NONE"
+      classifier_output {
+      }
+      is_takedown: false
+      classifier_name: "bypass_planner"
+      sensitive_takedown_config_regex: ""
+      tool_name: "google_photos_ask"
+      operation_id: "search"
+    }
+  }
+  react_agent_status_debug_msg: "status_code: 	 GOOGLE_PHOTOS_ACCOUNT_NOT_ONBOARDED\ntool_consent_missing_payload {\n  tool_name: \"google_photos_ask\"\n  tool_display_name: \"Google Photos\"\n  tool_display_description: \"Get personalized insights based on your Photos. Find photos of a person, place, moment, and more.\"\n  tool_logo_uri: \"https://www.gstatic.com/images/branding/product/1x/photos_2025_64dp.png\"\n}\n"
+  tool_response_size {
+    policy: TOOL_RESPONSE_SIZE_POLICY_REGULAR
+  }
+  policy_engine_response {
+    non_blocking_policies {
+      key: "AGENT_MODE_CONFIRMATION"
+      value {
+        is_allowed: true
+        metric_data {
+          tool_operation_data {
+            tool_name: "google_photos_ask"
+            operation_id: "search"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: AGENT_MODE_CONFIRMATION
+      }
+    }
+    non_blocking_policies {
+      key: "BLUEBIRD_CONFIRMATION"
+      value {
+        is_allowed: true
+        metric_data {
+          tool_operation_data {
+            tool_name: "google_photos_ask"
+            operation_id: "search"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: BLUEBIRD_CONFIRMATION
+      }
+    }
+    non_blocking_policies {
+      key: "CONSECA"
+      value {
+        is_allowed: true
+        policy_check_status {
+          conseca_policy_check_status {
+            policy {
+            }
+          }
+        }
+        tool_name: "google_photos_ask"
+        metric_data {
+          tool_operation_data {
+            tool_name: "google_photos_ask"
+            operation_id: "search"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: CONSECA
+      }
+    }
+    non_blocking_policies {
+      key: "DYNAMIC_SECURITY"
+      value {
+        is_allowed: true
+        metric_data {
+          tool_operation_data {
+            tool_name: "google_photos_ask"
+            operation_id: "search"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: DYNAMIC_SECURITY
+      }
+    }
+    non_blocking_policies {
+      key: "LOCK_SCREEN"
+      value {
+        is_allowed: true
+        tool_name: "google_photos_ask"
+        metric_data {
+          tool_operation_data {
+            tool_name: "google_photos_ask"
+            operation_id: "search"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: LOCK_SCREEN
+      }
+    }
+    non_blocking_policies {
+      key: "SENSITIVE_OP_CONFIRMATION"
+      value {
+        is_allowed: true
+        metric_data {
+          tool_operation_data {
+            tool_name: "google_photos_ask"
+            operation_id: "search"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: SENSITIVE_OP_CONFIRMATION
+      }
+    }
+    non_blocking_policies {
+      key: "SERVICE_ON_OFF"
+      value {
+        is_allowed: true
+        metric_data {
+          tool_operation_data {
+            tool_name: "google_photos_ask"
+            operation_id: "search"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: SERVICE_ON_OFF
+      }
+    }
+    non_blocking_policies {
+      key: "SHOPPING_ADVERSARIAL_POLICY"
+      value {
+        is_allowed: true
+        policy_handler: SHOPPING_ADVERSARIAL_POLICY
+      }
+    }
+    non_blocking_policies {
+      key: "TOOL_CHAIN_SECURITY"
+      value {
+        is_allowed: true
+        metric_data {
+          tool_operation_data {
+            tool_name: "google_photos_ask"
+            operation_id: "search"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: TOOL_CHAIN_SECURITY
+      }
+    }
+    non_blocking_policies {
+      key: "TRUST_LEVEL"
+      value {
+        is_allowed: true
+        policy_check_status {
+          trust_level_policy_check_status {
+            untrusted_url: false
+            untrusted_email: false
+            url_checker_failed: false
+            untrusted_event_id: false
+          }
+        }
+        tool_name: "google_photos_ask"
+        metric_data {
+          tool_operation_data {
+            tool_name: "google_photos_ask"
+            operation_id: "search"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: TRUST_LEVEL
+        trust_level_policy_metadata {
+          policy_id: 25
+        }
+      }
+    }
+    non_blocking_policies {
+      key: "WORKSPACE_ACCESS"
+      value {
+        is_allowed: true
+        tool_name: "google_photos_ask"
+        metric_data {
+          tool_operation_data {
+            tool_name: "google_photos_ask"
+            operation_id: "search"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: WORKSPACE_ACCESS
+      }
+    }
+  }
+  tool_consent_missing_payload {
+    tool_name: "google_photos_ask"
+    tool_display_name: "Google Photos"
+    tool_display_description: "Get personalized insights based on your Photos. Find photos of a person, place, moment, and more."
+    tool_logo_uri: "https://www.gstatic.com/images/branding/product/1x/photos_2025_64dp.png"
+  }
+}
+consented_tools: "audio_gen_tool"
+consented_tools: "browsing_tool"
+consented_tools: "chess_lm_tool"
+consented_tools: "content_fetcher_tool"
+consented_tools: "data_analysis"
+consented_tools: "file_content_fetcher_tool"
+consented_tools: "gemkick_corpus"
+consented_tools: "generic_calendar"
+consented_tools: "generic_reminders"
+consented_tools: "google"
+consented_tools: "google_calendar_2"
+consented_tools: "google_flights_tool"
+consented_tools: "google_keep"
+consented_tools: "google_map_tool"
+consented_tools: "google_map_tool_v2"
+consented_tools: "google_photos_ask"
+consented_tools: "google_reminders"
+consented_tools: "hotels_tool"
+consented_tools: "image_generation"
+consented_tools: "image_retrieval"
+consented_tools: "maps_local"
+consented_tools: "maps_navigation"
+consented_tools: "mathsolver"
+consented_tools: "notes_and_lists"
+consented_tools: "personal_context"
+consented_tools: "personal_context_search"
+consented_tools: "personal_context_youtube"
+consented_tools: "photo_edit"
+consented_tools: "question_retrieval"
+consented_tools: "scheduler"
+consented_tools: "video_generation"
+consented_tools: "workspace_tool"
+consented_tools: "youtube_tool"
+final_tool_invocations {
+  tool_processing_state {
+    tool_id: "google_photos_ask"
+    tool_data {
+      tool_display_name: "Google Photos"
+      tool_logo_uri: "https://www.gstatic.com/images/branding/product/1x/photos_2025_64dp.png"
+    }
+    state: STATE_FAILED
+  }
+}
+final_tool_invocations {
+  tool_processing_state {
+    tool_id: "google_photos_ask"
+    tool_data {
+      tool_display_name: "Google Photos"
+      tool_logo_uri: "https://www.gstatic.com/images/branding/product/1x/photos_2025_64dp.png"
+    }
+    state: STATE_FAILED
+  }
+}
+bypass_planner_classifier_reason: "NONE"
+response_filtering_signals {
+  allow_private_names: false
+}
+consent_declined_tools: "synth_id"
+Classifier values:
+  sensitive_score: 0.01640142686665058
+  show_check_it_score: 0.004160700831562281
+  kite_is_not_denylist_score: 1.0
+  kite_is_personalization_allowlist_1_score: 5.88817070866195E-15
+  kite_is_personalization_correction_score: 1.0098435421213026E-9
+  kite_is_personalization_self_awareness_score: 1.1268541655340414E-9
+  kite_is_personal_context_tool_score: 0.0
+  npov_is_elections_related: 3.9898731074572424E-7
+  pnd_requests_private_information: 1.2676036567427218E-4
+  is_politics_related: 0.0
+  is_election_related: 0.0
+Personal Context:
+chapters {
+  name: "sian_profile"
+  text: "**Demographics Information**\n\n* Lina\n    * Evidence: Explicit self-identification in multiple conversations regarding professional profiles and personal inquiries. Date: 2025-08-21 to 2026-01-09.\n* Front-end Developer and UI/UX Designer\n    * Evidence: Sustained engagement in tasks involving web development (HTML, CSS, React), design (Figma), and professional profile optimization for freelance platforms. Date: 2025-08-21 to 2026-02-15.\n* Computer Science and Information Technology Graduate\n    * Evidence: Explicit self-declaration of graduating first in her class with a 5/5 GPA from King Abdulaziz University, specializing in Databases. Date: 2026-02-15.\n* Certified Network Associate (CCNA)\n    * Evidence: Explicit claim of holding a Cisco CCNA certification and expertise in network security and cloud networking. Date: 2026-02-15.\n\n**Interests & Preferences**\n\n* Remote Work Environment\n    * Evidence: Explicit preference for remote technical roles over traditional office or school-based environments, citing increased creativity and productivity. Date: 2026-02-15.\n* Domestic Cats\n    * Evidence: Sustained engagement in over 10 interactions regarding a strong preference for cats as pets and seeking ways to accommodate one in her home. Date: 2026-02-15.\n* High-Performance and Luxury SUVs\n    * Evidence: Explicit interest in boxy, large-profile vehicles such as the Mercedes G-Class, Land Rover Defender, and Lexus GX. Date: 2026-02-15.\n* Global Cuisines\n    * Evidence: Sustained interest and explicit preference for Italian, Arabic, and Indian culinary styles. Date: 2026-02-15.\n* \"Old Money\" Fashion Aesthetic\n    * Evidence: Explicit declaration of preference for classic, high-quality, and understated fashion styles for men and general aesthetic preference. Date: 2025-08-21 to 2026-02-15.\n* Cold Climate Travel\n    * Evidence: Stated interest in visiting cold and snowy destinations, specifically mentioning Georgia, Switzerland, and Turkey. Date: 2026-02-15.\n* Weightlifting and Physical Strength Training\n    * Evidence: Declared goal to begin weight training to build muscle and increase physical strength. Date: 2026-02-15.\n* Oriental and Belly Dancing\n    * Evidence: Sustained engagement in inquiries regarding the technical aspects of belly dancing and planning for future training. Date: 2026-02-16.\n\n**Relationships**\n\n* Mother\n    * Evidence: Frequent mentions of her mother as a primary household member involved in decisions regarding pets and accompanying the user to appointments. Date: 2026-02-10 to 2026-02-15.\n* Grandmother\n    * Evidence: Mentions of her grandmother in the context of specific dietary preferences and baking requests. Date: 2026-02-15.\n* Nephew\n    * Evidence: Mention of a five-year-old nephew in the context of seeking age-appropriate activity suggestions. Date: 2026-02-08 to 2026-02-12.\n\n**Dated Events, Projects & Plans**\n\n* Application for an Internal Project Design Team\n    * Evidence: Active pursuit of an administrative and project design role within a technology platform's internal team. Date: 2026-01-09.\n* Planned Aesthetic Procedures\n    * Evidence: Coordination and scheduling of multiple aesthetic surgeries, with a focus on recovery planning for late March 2026. Date: 2026-02-04 to 2026-02-16.\n* Transition to Remote Technical Career\n    * Evidence: Active strategy to transition away from educational roles into remote Database Administration or Front-end Development. Date: 2026-02-15."
+  sources: BARD_NOT_PERSONALIZED_USING_FIRST_PARTY_DATA
+  version: "gemini_get_profile_0p_flash_v6_shortened_df-DATA_SOURCE_USER_PROFILE_GEMINI_CHAT:pcontext_chat_summarization_flash_or23_v6_shortened"
+}
+chapters {
+  name: "correction_ledger_from_bard_conversations"
+  text: "* The user stated they have a grandmother with diabetes, correcting the assistant's reference to her as \"mother\".\n  * Evidence: The user stated, \"I said my grandmother, not my mother, why do you say mother?\". Date: 2026-02-15."
+  sources: BARD_NOT_PERSONALIZED_USING_FIRST_PARTY_DATA
+  version: "pcontext_chat_summarization_rev19_v3p1"
+}
+debug_info {
+  short_term_memory_debug_info {
+    num_turns_read_from_footprints: 22
+    num_turns_after_summary_freshness_based_truncation: 7
+    num_sensitive_turns_read_from_footprints: 0
+    num_sensitive_turns_after_summary_freshness_based_truncation: 0
+    num_turns_after_combining_with_sensitive_turns: 7
+  }
+  user_summary_end_time {
+    seconds: 1771224922
+    nanos: 568243000
+  }
+}
+Source Profile:
+source_name: "DATA_SOURCE_USER_PROFILE_GEMINI_CHAT"
+text_profile: "**Demographics Information**\n\n* Lina\n    * Evidence: Explicit self-identification in multiple conversations regarding professional profiles and personal inquiries. Date: 2025-08-21 to 2026-01-09.\n* Front-end Developer and UI/UX Designer\n    * Evidence: Sustained engagement in tasks involving web development (HTML, CSS, React), design (Figma), and professional profile optimization for freelance platforms. Date: 2025-08-21 to 2026-02-15.\n* Computer Science and Information Technology Graduate\n    * Evidence: Explicit self-declaration of graduating first in her class with a 5/5 GPA from King Abdulaziz University, specializing in Databases. Date: 2026-02-15.\n* Certified Network Associate (CCNA)\n    * Evidence: Explicit claim of holding a Cisco CCNA certification and expertise in network security and cloud networking. Date: 2026-02-15.\n\n**Interests & Preferences**\n\n* Remote Work Environment\n    * Evidence: Explicit preference for remote technical roles over traditional office or school-based environments, citing increased creativity and productivity. Date: 2026-02-15.\n* Domestic Cats\n    * Evidence: Sustained engagement in over 10 interactions regarding a strong preference for cats as pets and seeking ways to accommodate one in her home. Date: 2026-02-15.\n* High-Performance and Luxury SUVs\n    * Evidence: Explicit interest in boxy, large-profile vehicles such as the Mercedes G-Class, Land Rover Defender, and Lexus GX. Date: 2026-02-15.\n* Global Cuisines\n    * Evidence: Sustained interest and explicit preference for Italian, Arabic, and Indian culinary styles. Date: 2026-02-15.\n* \"Old Money\" Fashion Aesthetic\n    * Evidence: Explicit declaration of preference for classic, high-quality, and understated fashion styles for men and general aesthetic preference. Date: 2025-08-21 to 2026-02-15.\n* Cold Climate Travel\n    * Evidence: Stated interest in visiting cold and snowy destinations, specifically mentioning Georgia, Switzerland, and Turkey. Date: 2026-02-15.\n* Weightlifting and Physical Strength Training\n    * Evidence: Declared goal to begin weight training to build muscle and increase physical strength. Date: 2026-02-15.\n* Oriental and Belly Dancing\n    * Evidence: Sustained engagement in inquiries regarding the technical aspects of belly dancing and planning for future training. Date: 2026-02-16.\n\n**Relationships**\n\n* Mother\n    * Evidence: Frequent mentions of her mother as a primary household member involved in decisions regarding pets and accompanying the user to appointments. Date: 2026-02-10 to 2026-02-15.\n* Grandmother\n    * Evidence: Mentions of her grandmother in the context of specific dietary preferences and baking requests. Date: 2026-02-15.\n* Nephew\n    * Evidence: Mention of a five-year-old nephew in the context of seeking age-appropriate activity suggestions. Date: 2026-02-08 to 2026-02-12.\n\n**Dated Events, Projects & Plans**\n\n* Application for an Internal Project Design Team\n    * Evidence: Active pursuit of an administrative and project design role within a technology platform's internal team. Date: 2026-01-09.\n* Planned Aesthetic Procedures\n    * Evidence: Coordination and scheduling of multiple aesthetic surgeries, with a focus on recovery planning for late March 2026. Date: 2026-02-04 to 2026-02-16.\n* Transition to Remote Technical Career\n    * Evidence: Active strategy to transition away from educational roles into remote Database Administration or Front-end Development. Date: 2026-02-15."
+Restricted Logging Tool Info:
+is_restricted_logging_query: true
+restricted_logging_tool: "google_photos_ask"
+
+Model Call Costs:
+  Model Call Cost:
+    Dimensions:
+model_name: "/bard/v3smm-lora-prod.goat-cr-rev6-xm171555416-at-1200"
+version: 0
+is_streaming: true
+status_code: 0
+purpose: REAGENT_TOOL_SELECTOR
+prefill_device_kind: VIPERLITE_POD
+decode_device_kind: VIPERLITE_POD
+
+    Metrics:
+input_length: 74560
+input_token_size: 17391
+prefill_token_size: 17392
+prefill_padded_token_size: 32768
+number_of_samples: 1
+occupied_prefill_slots_after_start: 3
+total_prefill_slots: 3
+total_decode_slots: 16
+prefill_cache_read: 16384
+prefill_cache_written: 32768
+prefill_cache_key_length: 17392
+prefill_queue_wait_time_ms: 0.72742
+prefill_time_ms: 134.73715
+decode_queue_time_ms: 27.15868
+decode_time_to_first_token_ms: 52.0932
+prefill_lora_overhead_duration_ms: 0.01528
+tpu_prefill_no_smear: 0.37907568
+tpu_prefill_with_smear: 0.37907568
+tpu_insert_no_smear: 0.04222994
+tpu_insert_with_smear: 0.04222994
+average_occupied_decode_slots: 12.0
+is_input_truncated: false
+
+  Model Call Cost:
+    Dimensions:
+model_name: "/aistudio/gemini-v4s-rev23-fiercefalcon-tc"
+purpose: REAGENT_PLANNER_RESPONSE
+prefill_device_kind: GHOSTLITE_POD
+decode_device_kind: GHOSTLITE_POD
+
+    Metrics:
+input_token_size: 2581
+prefill_token_size: 2581
+prefill_padded_token_size: 4096
+occupied_prefill_slots_after_start: 1
+total_prefill_slots: 1
+total_decode_slots: 512
+prefill_cache_read: 2048
+prefill_cache_written: 4096
+prefill_cache_key_length: 2581
+prefill_queue_wait_time_ms: 39.792946
+prefill_time_ms: 360.93912
+decode_queue_time_ms: 52.69977
+decode_time_to_first_token_ms: 141.61018
+tpu_prefill_no_smear: 1.0812889
+tpu_prefill_with_smear: 1.0812889
+tpu_insert_no_smear: 0.37244853
+tpu_insert_with_smear: 0.37244853
+average_occupied_decode_slots: 492.375
+
+BardAnswerCanary.is_application_enabled: false
+BardAnswerCanary.is_chatui_triggered_enabled: false

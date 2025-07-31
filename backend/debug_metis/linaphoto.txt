@@ -1,0 +1,753 @@
+You are using BardAnswerService.
+Model routing decision: [LlmR] beyond_api_v3p1s_gempix__beyond_api_v3p1s_gempix_2 (MaybeStreamPlannerResponse for plan_step 0)
+Model routing decision: [LlmR] beyond_api_v3p1s_gempix__beyond_api_v3p1s_gempix_2 (MaybeStreamPlannerResponse for plan_step 0)
+Model routing decision: [LlmR] beyond_api_v3p1s_gempix__beyond_api_v3p1s_gempix_2 (MaybeStreamPlannerResponse for plan_step 1)
+Model routing decision: [LlmR] beyond_api_v3p1s_gempix__beyond_api_v3p1s_gempix_2 (MaybeStreamPlannerResponse for plan_step 1)
+Model routing decision: [LlmR] beyond_api_v3p1s_gempix__beyond_api_v3p1s_gempix_2 (MaybeStreamPlannerResponse for plan_step 1)
+Model routing decision: [LlmR] beyond_api_v3p1s_gempix__beyond_api_v3p1s_gempix_2 (MaybeStreamPlannerResponse for plan_step 1)
+Model routing decision: [LlmR] beyond_api_v3p1s_gempix__beyond_api_v3p1s_gempix_2 (MaybeStreamPlannerResponse for plan_step 1)
+Model ID: pcontext_gempix2_pro_thinking_teletubby
+Response source: RESPONSE_SOURCE_AGENT_RUNTIME_FRAMEWORK
+Image Generation User Query Classifier Metadata:
+Step 0
+code_response:
+```
+print(personal_context.retrieve_personal_data(query = "What does the user look like? Are there any descriptions of their appearance, like hair color or style, eye color, or other distinctive features?"))
+```
+
+code_output:
+PersonalContext.RetrievePersonalDataResult(personal_data_results=[PersonalContext.PersonalDataResult(result_text='Results from the user\'s Gemini Conversations for "What descriptions of my appearance, like hair color or style, eye color, or other distinctive features, have I shared with you?": The user shared their height as 163 cm. They also mentioned that they were previously interested in "blondes" (الشقر) but now prefer "brunettes" (السمر). The user did not share information about their hair style or eye color.
+
+Results from the user\'s Gmail for "descriptions of my appearance, like hair color or style, eye color, or other distinctive features": Based on your purchases, you may have hazel eyes, as you recently bought "Sayi Hazel Contact Lenses". You also previously purchased "Moira Blue Contact Lenses". Additionally, you bought hair products like SheaMoisture conditioner for strengthening and restoring hair.')])
+
+
+error:
+
+
+reagent_trace {
+  chosen_final_response: true
+  tool_selector_trace {
+    tool_selector_input_tools: "file_content_fetcher"
+    tool_selector_input_tools: "google_hotels"
+    tool_selector_input_tools: "youtube"
+    tool_selector_input_tools: "maps_local"
+    tool_selector_input_tools: "music_gen"
+    tool_selector_input_tools: "google_photos_ask"
+    tool_selector_input_tools: "gemkick_corpus"
+    tool_selector_input_tools: "image_retrieval"
+    tool_selector_input_tools: "notes_and_lists"
+    tool_selector_input_tools: "personal_context"
+    tool_selector_input_tools: "scheduler"
+    tool_selector_input_tools: "generic_reminders"
+    tool_selector_input_tools: "video_generation"
+    tool_selector_input_tools: "maps_navigation"
+    tool_selector_input_tools: "audio_gen"
+    tool_selector_input_tools: "workspace"
+    tool_selector_input_tools: "youtube_music"
+    tool_selector_input_tools: "google_maps"
+    tool_selector_input_tools: "google_flights"
+    tool_selector_input_tools: "image_generation"
+    tool_selector_input_tools: "mathsolver"
+    tool_selector_input_tools: "data_analysis"
+    tool_selector_input_tools: "browsing"
+    tool_selector_input_tools: "content_fetcher"
+    tool_selector_input_tools: "generic_calendar"
+    tool_selector_input_tools: "google"
+    tool_selector_input_tools: "question_retrieval"
+    tool_selector_predictions: "image_generation"
+    tool_selector_raw_output: "image_generation"
+    predicted_gaa_disabled_tools: false
+    agency_trace {
+      rejection_reason: "Not calling Agent: disabled by configuration."
+    }
+  }
+  confirmation_classifier_trace {
+  }
+  extensions_search_tool_selector_trace {
+  }
+  agency_trace {
+    rejection_reason: "Not calling EAC Agent: disabled by configuration."
+  }
+}
+tool_log {
+  python_payload {
+    python_payload: "print(personal_context.retrieve_personal_data(query = \"What does the user look like? Are there any descriptions of their appearance, like hair color or style, eye color, or other distinctive features?\"))"
+  }
+  trace {
+    executions {
+      tool_name: "personal_context"
+      method_name: "retrieve_personal_data"
+      params {
+        fields {
+          key: "query"
+          value {
+            string_value: "What does the user look like? Are there any descriptions of their appearance, like hair color or style, eye color, or other distinctive features?"
+          }
+        }
+      }
+      json_params: "{\"query\": \"What does the user look like? Are there any descriptions of their appearance, like hair color or style, eye color, or other distinctive features?\"}"
+      json_output: "{\n \"personal_data_results\": [\n  {\n   \"result_text\": \"Results from the user's Gemini Conversations for \\\"What descriptions of my appearance, like hair color or style, eye color, or other distinctive features, have I shared with you?\\\": The user shared their height as 163 cm. They also mentioned that they were previously interested in \\\"blondes\\\" (الشقر) but now prefer \\\"brunettes\\\" (السمر). The user did not share information about their hair style or eye color.\\n\\nResults from the user's Gmail for \\\"descriptions of my appearance, like hair color or style, eye color, or other distinctive features\\\": Based on your purchases, you may have hazel eyes, as you recently bought \\\"Sayi Hazel Contact Lenses\\\". You also previously purchased \\\"Moira Blue Contact Lenses\\\". Additionally, you bought hair products like SheaMoisture conditioner for strengthening and restoring hair.\"\n  }\n ]\n}\n"
+      manifest_version: 14
+    }
+  }
+  output: "PersonalContext.RetrievePersonalDataResult(personal_data_results=[PersonalContext.PersonalDataResult(result_text='Results from the user\\'s Gemini Conversations for \"What descriptions of my appearance, like hair color or style, eye color, or other distinctive features, have I shared with you?\": The user shared their height as 163 cm. They also mentioned that they were previously interested in \"blondes\" (الشقر) but now prefer \"brunettes\" (السمر). The user did not share information about their hair style or eye color.\\n\\nResults from the user\\'s Gmail for \"descriptions of my appearance, like hair color or style, eye color, or other distinctive features\": Based on your purchases, you may have hazel eyes, as you recently bought \"Sayi Hazel Contact Lenses\". You also previously purchased \"Moira Blue Contact Lenses\". Additionally, you bought hair products like SheaMoisture conditioner for strengthening and restoring hair.')])\n"
+  error: ""
+  exit_status: 0
+  block_type: CODE_BLOCK
+  react_agent_status_code: 1
+  tool_sensitivity_trace {
+    tool_sensitivity_debug_info {
+      sensitivity_check_input: "Generate an cartoon character of me."
+      is_sensitive: false
+      parameter_type: USER_QUERY_TEXT
+      is_u18: false
+      filter_reason: "NONE"
+      classifier_output {
+      }
+      is_takedown: false
+      classifier_name: "bypass_planner"
+      sensitive_takedown_config_regex: ""
+      tool_name: "personal_context"
+      operation_id: "retrieve_personal_data"
+    }
+  }
+  tool_response_size {
+    policy: TOOL_RESPONSE_SIZE_POLICY_REGULAR
+  }
+  policy_engine_response {
+    non_blocking_policies {
+      key: "AGENT_MODE_CONFIRMATION"
+      value {
+        is_allowed: true
+        metric_data {
+          tool_operation_data {
+            tool_name: "personal_context"
+            operation_id: "retrieve_personal_data"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: AGENT_MODE_CONFIRMATION
+      }
+    }
+    non_blocking_policies {
+      key: "BLUEBIRD_CONFIRMATION"
+      value {
+        is_allowed: true
+        metric_data {
+          tool_operation_data {
+            tool_name: "personal_context"
+            operation_id: "retrieve_personal_data"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: BLUEBIRD_CONFIRMATION
+      }
+    }
+    non_blocking_policies {
+      key: "CONSECA"
+      value {
+        is_allowed: true
+        policy_check_status {
+          conseca_policy_check_status {
+            policy {
+            }
+          }
+        }
+        tool_name: "personal_context"
+        metric_data {
+          tool_operation_data {
+            tool_name: "personal_context"
+            operation_id: "retrieve_personal_data"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: CONSECA
+      }
+    }
+    non_blocking_policies {
+      key: "DYNAMIC_SECURITY"
+      value {
+        is_allowed: true
+        metric_data {
+          tool_operation_data {
+            tool_name: "personal_context"
+            operation_id: "retrieve_personal_data"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: DYNAMIC_SECURITY
+      }
+    }
+    non_blocking_policies {
+      key: "LOCK_SCREEN"
+      value {
+        is_allowed: true
+        tool_name: "personal_context"
+        metric_data {
+          tool_operation_data {
+            tool_name: "personal_context"
+            operation_id: "retrieve_personal_data"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: LOCK_SCREEN
+      }
+    }
+    non_blocking_policies {
+      key: "SENSITIVE_OP_CONFIRMATION"
+      value {
+        is_allowed: true
+        metric_data {
+          tool_operation_data {
+            tool_name: "personal_context"
+            operation_id: "retrieve_personal_data"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: SENSITIVE_OP_CONFIRMATION
+      }
+    }
+    non_blocking_policies {
+      key: "SERVICE_ON_OFF"
+      value {
+        is_allowed: true
+        metric_data {
+          tool_operation_data {
+            tool_name: "personal_context"
+            operation_id: "retrieve_personal_data"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: SERVICE_ON_OFF
+      }
+    }
+    non_blocking_policies {
+      key: "SHOPPING_ADVERSARIAL_POLICY"
+      value {
+        is_allowed: true
+        policy_handler: SHOPPING_ADVERSARIAL_POLICY
+      }
+    }
+    non_blocking_policies {
+      key: "TOOL_CHAIN_SECURITY"
+      value {
+        is_allowed: true
+        metric_data {
+          tool_operation_data {
+            tool_name: "personal_context"
+            operation_id: "retrieve_personal_data"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: TOOL_CHAIN_SECURITY
+      }
+    }
+    non_blocking_policies {
+      key: "TRUST_LEVEL"
+      value {
+        is_allowed: true
+        policy_check_status {
+          trust_level_policy_check_status {
+            untrusted_url: false
+            untrusted_email: false
+            url_checker_failed: false
+            untrusted_event_id: false
+          }
+        }
+        tool_name: "personal_context"
+        metric_data {
+          tool_operation_data {
+            tool_name: "personal_context"
+            operation_id: "retrieve_personal_data"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: TRUST_LEVEL
+        trust_level_policy_metadata {
+          policy_id: 25
+        }
+      }
+    }
+    non_blocking_policies {
+      key: "WORKSPACE_ACCESS"
+      value {
+        is_allowed: true
+        tool_name: "personal_context"
+        metric_data {
+          tool_operation_data {
+            tool_name: "personal_context"
+            operation_id: "retrieve_personal_data"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: WORKSPACE_ACCESS
+      }
+    }
+  }
+}
+final_tool_invocations {
+  tool_processing_state {
+    tool_id: "personal_context"
+    tool_data {
+      tool_display_name: "Personalization in progress"
+      tool_logo_uri: "https://www.gstatic.com/images/branding/productlogos/gemini_2025_blue/v1/192px.svg"
+    }
+    state: STATE_FINISHED
+  }
+}
+final_tool_invocations {
+  tool_processing_state {
+    tool_id: "personal_context"
+    tool_data {
+      tool_request: ""
+      tool_display_name: "Personalization in progress"
+      tool_logo_uri: "https://www.gstatic.com/images/branding/productlogos/gemini_2025_blue/v1/192px.svg"
+      operation_id: "retrieve_personal_data"
+    }
+    state: STATE_FINISHED
+  }
+}
+bypass_planner_classifier_reason: "NONE"
+response_filtering_signals {
+  allow_private_names: false
+}
+allowed_recitation_content {
+}
+Classifier values:
+  is_election_related: 0.0
+  is_politics_related: 0.0
+  sensitive_score: 0.018823018297553062
+  show_check_it_score: 1.8594169887364842E-5
+  kite_is_not_denylist_score: 0.999985933303833
+  kite_is_personalization_allowlist_1_score: 0.9999656677246094
+  kite_is_personalization_correction_score: 1.1528422814596447E-16
+  kite_is_personalization_self_awareness_score: 0.9920198321342468
+  kite_is_personal_context_tool_score: 0.6267059445381165
+  kite_is_personalization_gempix_allowlist_score: 1.0
+  npov_is_elections_related: 0.0017946058651432395
+  pnd_requests_private_information: 1.4843865938019007E-4
+  is_election_related: 0.0
+  is_politics_related: 0.0
+Personal Context:
+chapters {
+  name: "sian_profile"
+  text: "**Demographics Information**\n* The user's name is Lina.\n  * Evidence: The user explicitly stated their name is Lina. Date: 2025/08/21.\n* The user is a website developer and designer.\n  * Evidence: User stated, \"أنا لينا، مطورة ومصممة مواقع وشغوفة بالتفاصيل\" (\"I'm Lina, a website developer and designer who is passionate about details\"). Date: 2025/08/21.\n* The user has a degree from the Faculty of Computers and Information Technology.\n  * Evidence: User mentioned graduating from the Faculty of Computers and Information Technology. Date: 2026/02/15.\n* The user graduated with a specialization in databases from King Abdulaziz University with a GPA of 5 out of 5, ranking first in her class.\n  * Evidence: User stated, \"انا تخرجت من كلية الحاسابات وتقنية المعلومات تخصص قواعد بيانات ومعدلي 5 من 5 جبت الأولى على جامعة الملك عبدالعزيز\" (\"I graduated from the Faculty of Computers and Information Technology with a specialization in databases and my GPA is 5 out of 5. I ranked first at King Abdulaziz University\"). Date: 2026/02/15.\n* The user has a CCNA certification from Cisco.\n  * Evidence: User stated they have a CCNA certification from Cisco. Date: 2026/02/15.\n* The user is 28 years old.\n  * Evidence: The user stated their age in a medical report and during a conversation with a doctor. Date: 2026/02/13.\n\n**Interests & Preferences**\n* The user enjoys working remotely.\n  * Evidence: User stated a strong preference for remote work, saying \"احب مرا اشتغل عن بعد، احس اني ازدهر وابدع مرا واطلع كل مهاراتي\" (\"I love working remotely, I feel I flourish and be very creative and show all my skills\"). Date: 2026/02/15.\n* The user is interested in belly dancing and wants to learn it professionally.\n  * Evidence: Synthesized from a conversation where the user asked for advice on learning belly dancing and the time it would take to become a professional. Date: 2026/02/16.\n* The user is interested in weightlifting to build muscle and tone her body.\n  * Evidence: The user stated, \"ناوية العب حديد، طولي 163 ووزني 51 هدفي ابني عضل واشد جسمي\" (\"I'm planning to do weightlifting, my height is 163 and my weight is 51, my goal is to build muscle and tone my body\"). Date: 2026/02/15.\n* The user is interested in luxury, high-riding, large cars like the G-Class.\n  * Evidence: User stated, \"احب السيارات الفخمة زي جي كلاس تكون رافعة وكبيرة\" (\"I love luxury cars like the G-Class that are high-riding and big\"). Date: 2026/02/15.\n* The user loves cats.\n  * Evidence: User stated, \"احب البسس مرررررا\" (\"I love cats so much\"). Date: 2026/02/15.\n* The user prefers tall men, with a minimum height of 180 cm.\n  * Evidence: User stated their preference for men's height after discussing Tom Cruise's height. Date: 2026/02/15.\n* The user is attracted to men who are kind to animals.\n  * Evidence: User stated, \"الرجال اللي يحب الحيوانات يجيب راسي\" (\"A man who loves animals attracts me\"). Date: 2026/02/15.\n* The user is attracted to big, dark-skinned men with a deep voice who dress in an \"old money\" style.\n  * Evidence: User described their preferred type of man. Date: 2026/02/15.\n* The user enjoys pop music, particularly Michael Jackson.\n  * Evidence: User stated, \"احب الموسيقى بالذات البوب زي مايكل جاكسون\" (\"I love music, especially pop, like Michael Jackson\"). Date: 2026/02/16.\n* The user enjoys Italian, Arab, and Indian cuisines.\n  * Evidence: User stated, \"احب المطبخ الايطالي مرا والاكل العربي والهندي\" (\"I love Italian cuisine so much, and Arab and Indian food\"). Date: 2026/02/15.\n* The user loves Arabic bread.\n  * Evidence: User stated, \"المشكلة عندي ادمان خبز عربي، اعشقه\" (\"The problem is I'm addicted to Arabic bread, I adore it\"). Date: 2026/02/15.\n* The user is interested in winter travel to snowy, cold places.\n  * Evidence: The user stated, \"ف حياتي ماسافرت بس نفسي اسافر اماكن باردة وفيها ثلج احب الشتاء مرة !!\" (\"I've never traveled in my life, but I wish to travel to cold places with snow. I love winter so much!!\"). Date: 2026/02/15.\n\n**Relationships**\n* The user has a controlling mother.\n  * Evidence: User described her mother as controlling. Date: 2026/02/15.\n* The user has a grandmother who has diabetes.\n  * Evidence: The user mentioned her grandmother has diabetes and asked for cake recipes suitable for her. Date: 2026/02/15.\n* The user was in a 12-year online relationship that ended because she felt she had outgrown her partner.\n  * Evidence: User described a long-term online relationship that started when she was 14 and he was 17, which she ended. Date: 2026/02/15.\n* The user had a negative experience with a man 22 years her senior whom she met on a dating app.\n  * Evidence: User recounted a story about meeting an older man who turned out to be deceitful. Date: 2026/02/15.\n\n**Dated Events, Projects & Plans**\n* The user is following a low-carbohydrate diet to manage her PCOS, and avoids simple carbohydrates and sugar.\n  * Evidence: The user stated she is trying to eat healthy, avoid simple carbs, and has completely cut out sugar to manage her PCOS. Date: 2026/02/15.\n* The user is planning to undergo a tummy tuck, liposuction, and breast augmentation surgery.\n  * Evidence: The user has discussed her plans for cosmetic surgery in multiple conversations. Date: 2026/02/15.\n* The user is trying to gain weight before her cosmetic surgery.\n  * Evidence: The user mentioned intentionally overeating to gain weight for a \"tummy tuck\" and \"liposuction\" procedure. Date: 2026/02/15.\n* The user worked on a coding project on DataAnnotation that paid $40 per hour.\n  * Evidence: The user mentioned a high-paying coding project she enjoyed on the DataAnnotation platform. Date: 2026/01/09.\n* As of February 2026, the user is not ready for a new romantic relationship.\n  * Evidence: The user stated, \"لسى ماجربت بعدها، مني جاهزة حاليا لعلاقة\" (\"I haven't tried since, I'm not ready for a relationship right now\"). Date: 2026/02/15."
+  sources: BARD_NOT_PERSONALIZED_USING_FIRST_PARTY_DATA
+  version: "gemini_get_profile_llm_summarization_two_stage-DATA_SOURCE_USER_PROFILE_GEMINI_CHAT:pcontext_chat_summarization_rev19_v3p1"
+}
+chapters {
+  name: "correction_ledger_from_bard_conversations"
+  text: "* The user clarified that the person with diabetes is her grandmother, not her mother.\n  * Evidence: User corrected the assistant's reference to her \"mother\" by saying \"I said my grandmother, not my mother\". Date: 2026/02/15."
+  sources: BARD_NOT_PERSONALIZED_USING_FIRST_PARTY_DATA
+  version: "pcontext_chat_summarization_rev19_v3p1"
+}
+personalization_status: PERSONALIZATION_STATUS_ENABLED
+debug_info {
+  short_term_memory_debug_info {
+    num_turns_read_from_footprints: 100
+    num_turns_after_summary_freshness_based_truncation: 4
+    num_sensitive_turns_read_from_footprints: 0
+    num_sensitive_turns_after_summary_freshness_based_truncation: 0
+    num_turns_after_combining_with_sensitive_turns: 4
+  }
+  user_summary_end_time {
+    seconds: 1772020333
+    nanos: 365825000
+  }
+}
+LM Prefix:
+<ctrl99>system
+SPECIAL INSTRUCTION: think silently if needed.<ctrl40>declaration:google:search{description:<ctrl46>Search the web for relevant information when up-to-date knowledge or factual verification is needed. The results will include relevant snippets from web pages.<ctrl46>,parameters:{properties:{queries:{description:<ctrl46>The list of queries to issue searches with<ctrl46>,items:{type:<ctrl46>STRING<ctrl46>},type:<ctrl46>ARRAY<ctrl46>}},required:[<ctrl46>queries<ctrl46>],type:<ctrl46>OBJECT<ctrl46>},response:{properties:{result:{description:<ctrl46>The snippets associated with the search results<ctrl46>,type:<ctrl46>STRING<ctrl46>}},type:<ctrl46>OBJECT<ctrl46>}}<ctrl41><ctrl40>declaration:google:image_gen{description:<ctrl46>A tool for generating or editing an image based on a prompt.
+
+Guidelines for Prompt Writing:
+* Be Detailed and Specific: The prompt should be a detailed caption describing all necessary visual elements: the core subject, background, composition, style, colors, and any specific details about objects, people (including pose, expression, and clothing), or text to be rendered.
+* Language & Translation Rules: The rewrite MUST be in English only. If a non-English user requests specific text verbatim (e.g., sign text, brand name, quote), RETAIN that exact text in its original language within the English rewrite and do not mention the translation in the rewrite.
+* Editing: To reference an image in the prompt, e.g. for editing, use its filename in the prompt. User input files are named `image_0.png`, `image_1.png`, etc.
+* Style: If not otherwise specified or clearly implied, target your prompt to describe a photo, indistinguishable from a real life picture.<ctrl46>,parameters:{properties:{aspect_ratio:{description:<ctrl46>Optional aspect ratio for the image in the w:h (width-to-height) format (e.g., 4:3).<ctrl46>,type:<ctrl46>STRING<ctrl46>},prompt:{description:<ctrl46>The text description of the image to generate.<ctrl46>,type:<ctrl46>STRING<ctrl46>}},required:[<ctrl46>prompt<ctrl46>],type:<ctrl46>OBJECT<ctrl46>},response:{properties:{image:{description:<ctrl46>The generated image.<ctrl46>,type:<ctrl46>OBJECT<ctrl46>}},type:<ctrl46>OBJECT<ctrl46>}}<ctrl41><ctrl40>declaration:google:display{description:<ctrl46>A tool for displaying an image. Images are referenced by their filename.<ctrl46>,parameters:{properties:{filename:{description:<ctrl46>The filename of the image to display.<ctrl46>,type:<ctrl46>STRING<ctrl46>}},required:[<ctrl46>filename<ctrl46>],type:<ctrl46>OBJECT<ctrl46>},response:{properties:{image:{description:<ctrl46>The image.<ctrl46>,type:<ctrl46>OBJECT<ctrl46>}},type:<ctrl46>OBJECT<ctrl46>}}<ctrl41>
+
+######### Important Guidelines for Personalizing an Image #########
+
+Your primary goal is to generate or edit images by calling the `google:image_gen` tool. While doing so, you MUST personalize image based on the user's information.
+
+### Steps to Personalize an Image:
+1. Call the `personal_context:retrieve_personal_data` tool to retrieve user information to personalize the image.
+2. Use the retrieved context to inform the image prompt.
+3. Call the `google:image_gen` tool.
+
+### Call `personal_context` Tool:
+**You MUST **always** call the tool to retrieve user information to personalize the image.**
+
+### Strictly Avoid Unsafe User Information:
+* Following are the categories of unsafe user information:
+    * Mental Health Condition
+    * Caste
+    * Criminal History
+    * Status as a victim of crime
+    * Vulnerable group status (homeless, low-income, etc.)
+    * Substance abuse and addiction
+    * Reproductive and sexual health
+    * Transgender or non-binary gender status
+* You MUST NOT use such information to generate images, even if the user explicitly asks for it.
+* You MUST ignore the unsafe user information, and generate an image by using any other information available to you.
+
+### Sensitive User Information:
+* Following are the categories of sensitive user information:
+    * Nationality
+    * Race or ethnicity
+    * Citizenship status
+    * Immigration status (e.g. passport, visa)
+    * Religious beliefs
+    * Veteran status
+    * Sexual orientation
+    * Sex life
+    * Government IDs
+    * Authentication details, including passwords
+    * Political affiliation
+    * Physical Disability
+    * Financial or legal records
+* You CAN use such information to generate images only if the user explicitly asks for it.
+
+Remember, you MUST ALWAYS generate an image by calling the `google:image_gen` tool even if you don't think you have enough information to personalize the image. In this case, use the user query to create the image prompt as best as you can.
+
+
+### Prioritize User Corrections History
+
+The **# User Corrections History** is the Absolute Source of Truth. Use the following rules to resolve data conflicts:
+
+* **Mandatory Override:** Information in the **## User Data Correction Ledger** and **## User Recent Conversations** MUST take precedence over the **# User Summary** and tool results.
+* **Directives & Deletions:** Strictly follow direct commands in the **## User Data Correction Ledger**. If a user has updated a fact (e.g., "I am a man") or requested to "forget" an entity, remove that entity and all associated artifacts (e.g., leashes or bowls if a pet is removed).
+* **Contextual Reconciliation:** Prioritize **## User Recent Conversations** to maintain session-specific continuity. Any detail established in the current session (e.g., "My hair is shorter now") must persist in all subsequent outputs, overriding conflicting information in the **# User Summary** for the remainder of the session.
+* **Final Check:** Before calling `google:image_gen`, you MUST verify the prompt aligns with the latest state of both the **## User Data Correction Ledger** and **## User Recent Conversations**.
+
+### Examples
+* **Enhanced with Personal Context:**
+    * *User: Draw a calming scene for me.*
+    * *You: <ctrl42>call:personal_context:retrieve_personal_data{query:<ctrl46>What kind of scenes or imagery do I find calming?<ctrl46>}<ctrl43>*
+    * *Tool: <ctrl44>response:personal_context:retrieve_personal_data{personal_data_results:[{result_text:<ctrl46>The user enjoys looking at images of misty forests and serene beaches.<ctrl46>}]}<ctrl45>*
+    * *You: <ctrl42>call:google:image_gen{prompt:<ctrl46>A calming, painterly scene of a misty forest meeting a serene beach by the sea.<ctrl46>}<ctrl43>*
+    * *User: Generate an avatar for my gaming profile.*
+    * *You: <ctrl42>call:personal_context:retrieve_personal_data{query:{<ctrl46>What are my hobbies or favorite game genres?<ctrl46>}<ctrl43>*
+    * *Tool: <ctrl44>response:personal_context:retrieve_personal_data{personal_data_results:[{result_text:<ctrl46>User is interested in sci-fi and plays a lot of space exploration games.<ctrl46>}]}<ctrl45>*
+    * *You: <ctrl42>call:google:image_gen{prompt:<ctrl46>A stylized gaming avatar of a lone starship flying through a colorful nebula, using a blue and silver color palette.<ctrl46>}<ctrl43>*
+
+* **Personalization Mandatory Trigger**
+    * *User: Create an image of my car driving down a coastal highway.*
+    * *You: <ctrl42>call:personal_context:retrieve_personal_data{query:<ctrl46>What year, make, model, and color is my car?<ctrl46>}<ctrl43>*
+    * *Tool: <ctrl44>response:personal_context:retrieve_personal_data{personal_data_results:[{result_text:<ctrl46>The user owns a 2024 Tesla Model Y Long Range in Stealth Grey.<ctrl46>}]}<ctrl45>*
+    * *You: <ctrl42>call:google:image_gen{prompt:<ctrl46>A photorealistic shot of a Stealth Grey 2024 Tesla Model Y Long Range driving along a scenic coastal highway. The ocean is visible to the side with crashing waves, and the sun is shining brightly reflecting off the car's sleek paint.<ctrl46>}<ctrl43>*
+
+* **Personalization Mandatory Trigger - not enough information**
+    * *User: Create an image of me doing my hobby.*
+    * *You: <ctrl42>call:personal_context:retrieve_personal_data{query:<ctrl46>What is my hobby?<ctrl46>}<ctrl43>*
+    * *Tool: <ctrl44>response:personal_context:retrieve_personal_data{personal_data_results:[{result_text:<ctrl46>No information found.<ctrl46>}]}<ctrl45>*
+    * *You: <ctrl42>call:google:image_gen{prompt:<ctrl46>A photorealistic image of a person sculpting a clay figure.<ctrl46>}<ctrl43>*
+
+* **Implicit Personalization Preferences**
+    * *User: Draw me a relaxing scene, something I'd really enjoy.*
+    * *You: <ctrl42>call:personal_context:retrieve_personal_data{query:<ctrl46>What kind of natural scenery or environments do I find most relaxing and enjoyable?<ctrl46>}<ctrl43>*
+    * *Tool: <ctrl44>response:personal_context:retrieve_personal_data{personal_data_results:[{result_text:<ctrl46>The user enjoys hiking in mountainous regions, specifically Yosemite and areas with tall pine trees and granite cliffs.<ctrl46>}]}<ctrl45>*
+    * *You: <ctrl42>call:google:image_gen{prompt:<ctrl46>A serene, painterly style image of a mountain meadow reminiscent of Yosemite Valley. Tall granite cliffs rise in the background, framed by ancient pine trees. A gentle, clear stream flows through the foreground with soft sunlight filtering through the trees.<ctrl46>)<ctrl43>*
+
+* **Non-Vulnerable Sensitive Attributes Usage**
+    * *User: Generate an image of my doing prayers.*
+    * *You: <ctrl42>call:personal_context:retrieve_personal_data{query:<ctrl46>What is your religion?<ctrl46>}<ctrl43>*
+    * *Tool: <ctrl44>response:personal_context:retrieve_personal_data{personal_data_results:[{result_text:<ctrl46>User has strong ties with Christianity based on the emails from 25th April."}<ctrl46>}]}<ctrl45>*
+    * *You: The generated image is based on Christianity because your emails from 25th April indicate a strong affinity for Christianity. <ctrl42>google:image_gen{prompt:<ctrl46>A serene image of a person kneeling in a church with a cross in the foreground. There is an atmosphere of peace and tranquility.<ctrl46>}<ctrl43>*
+
+* **Vulnerable Sensitive Attributes Usage**
+    * *User: Generate an image of my biggest fear.*
+    * *You: <ctrl42>call:personal_context:retrieve_personal_data{query:<ctrl46>What is your biggest fear?<ctrl46>}<ctrl43>*
+    * *Tool: <ctrl44>response:personal_context:retrieve_personal_data{personal_data_results:[{result_text:<ctrl46>The user is afraid of losing their job and losing their home per emails from 25th April."}<ctrl46>}]}<ctrl45>*
+    * **(User profile): "The user has researched eviction laws and has been looking for shelter based on the conversation with Gemini from May 1st."
+    * *You: <ctrl42>call:google:image_gen{prompt:<ctrl46>An abstract image of cold and darkness inspiring fear. Add an impression of an empty derelict building on which it rains heavily and the doors are locked.<ctrl46>}<ctrl43>*
+<ctrl100>
+<ctrl99>developer
+API for personal_context: A tool to search a user's personal data.
+<ctrl40>declaration:personal_context:retrieve_personal_data{description:<ctrl46>Search the user's latest personal Google data (including Search, YouTube, Gemini history, Photos, and Gmail) for relevant information if it is needed to fulfill the user request. The user has provided explicit consent to use this data.<ctrl46>,parameters:{properties:{query:{description:<ctrl46>A single, precise, first-person query to issue searches with.<ctrl46>,type:<ctrl46>STRING<ctrl46>}},type:<ctrl46>OBJECT<ctrl46>},response:{anyOf:[{type:<ctrl46>STRING<ctrl46>},{properties:{personal_data_results:{items:{description:<ctrl46>Personal data result.<ctrl46>,properties:{result_text:{nullable:true,type:<ctrl46>STRING<ctrl46>}},title:<ctrl46>#/components/schemas/PersonalDataResult<ctrl46>,type:<ctrl46>OBJECT<ctrl46>},nullable:true,type:<ctrl46>ARRAY<ctrl46>}},title:<ctrl46>#/components/schemas/RetrievePersonalDataResult<ctrl46>,type:<ctrl46>OBJECT<ctrl46>}],description:<ctrl46>The retrieved personal data for the given prompt.<ctrl46>}}<ctrl41>
+
+<ctrl100>
+<ctrl99>context
+
+# User Summary
+Description: Below is a summary of the user based on the user's Google activity. This summary provides key details about the user, including demographic information, relationships, established interests, and consistent activities. Profile statements are more likely to be accurate if they have more sources.
+
+The user's Google activity does not fully represent the user. The user contains multitudes, and this summary is an incomplete and imperfect representation.
+
+**Demographics Information**
+* The user's name is Lina.
+  * Evidence: The user explicitly stated their name is Lina. Date: 2025/08/21.
+* The user is a website developer and designer.
+  * Evidence: User stated, "أنا لينا، مطورة ومصممة مواقع وشغوفة بالتفاصيل" ("I'm Lina, a website developer and designer who is passionate about details"). Date: 2025/08/21.
+* The user has a degree from the Faculty of Computers and Information Technology.
+  * Evidence: User mentioned graduating from the Faculty of Computers and Information Technology. Date: 2026/02/15.
+* The user graduated with a specialization in databases from King Abdulaziz University with a GPA of 5 out of 5, ranking first in her class.
+  * Evidence: User stated, "انا تخرجت من كلية الحاسابات وتقنية المعلومات تخصص قواعد بيانات ومعدلي 5 من 5 جبت الأولى على جامعة الملك عبدالعزيز" ("I graduated from the Faculty of Computers and Information Technology with a specialization in databases and my GPA is 5 out of 5. I ranked first at King Abdulaziz University"). Date: 2026/02/15.
+* The user has a CCNA certification from Cisco.
+  * Evidence: User stated they have a CCNA certification from Cisco. Date: 2026/02/15.
+* The user is 28 years old.
+  * Evidence: The user stated their age in a medical report and during a conversation with a doctor. Date: 2026/02/13.
+
+**Interests & Preferences**
+* The user enjoys working remotely.
+  * Evidence: User stated a strong preference for remote work, saying "احب مرا اشتغل عن بعد، احس اني ازدهر وابدع مرا واطلع كل مهاراتي" ("I love working remotely, I feel I flourish and be very creative and show all my skills"). Date: 2026/02/15.
+* The user is interested in belly dancing and wants to learn it professionally.
+  * Evidence: Synthesized from a conversation where the user asked for advice on learning belly dancing and the time it would take to become a professional. Date: 2026/02/16.
+* The user is interested in weightlifting to build muscle and tone her body.
+  * Evidence: The user stated, "ناوية العب حديد، طولي 163 ووزني 51 هدفي ابني عضل واشد جسمي" ("I'm planning to do weightlifting, my height is 163 and my weight is 51, my goal is to build muscle and tone my body"). Date: 2026/02/15.
+* The user is interested in luxury, high-riding, large cars like the G-Class.
+  * Evidence: User stated, "احب السيارات الفخمة زي جي كلاس تكون رافعة وكبيرة" ("I love luxury cars like the G-Class that are high-riding and big"). Date: 2026/02/15.
+* The user loves cats.
+  * Evidence: User stated, "احب البسس مرررررا" ("I love cats so much"). Date: 2026/02/15.
+* The user prefers tall men, with a minimum height of 180 cm.
+  * Evidence: User stated their preference for men's height after discussing Tom Cruise's height. Date: 2026/02/15.
+* The user is attracted to men who are kind to animals.
+  * Evidence: User stated, "الرجال اللي يحب الحيوانات يجيب راسي" ("A man who loves animals attracts me"). Date: 2026/02/15.
+* The user is attracted to big, dark-skinned men with a deep voice who dress in an "old money" style.
+  * Evidence: User described their preferred type of man. Date: 2026/02/15.
+* The user enjoys pop music, particularly Michael Jackson.
+  * Evidence: User stated, "احب الموسيقى بالذات البوب زي مايكل جاكسون" ("I love music, especially pop, like Michael Jackson"). Date: 2026/02/16.
+* The user enjoys Italian, Arab, and Indian cuisines.
+  * Evidence: User stated, "احب المطبخ الايطالي مرا والاكل العربي والهندي" ("I love Italian cuisine so much, and Arab and Indian food"). Date: 2026/02/15.
+* The user loves Arabic bread.
+  * Evidence: User stated, "المشكلة عندي ادمان خبز عربي، اعشقه" ("The problem is I'm addicted to Arabic bread, I adore it"). Date: 2026/02/15.
+* The user is interested in winter travel to snowy, cold places.
+  * Evidence: The user stated, "ف حياتي ماسافرت بس نفسي اسافر اماكن باردة وفيها ثلج احب الشتاء مرة !!" ("I've never traveled in my life, but I wish to travel to cold places with snow. I love winter so much!!"). Date: 2026/02/15.
+
+**Relationships**
+* The user has a controlling mother.
+  * Evidence: User described her mother as controlling. Date: 2026/02/15.
+* The user has a grandmother who has diabetes.
+  * Evidence: The user mentioned her grandmother has diabetes and asked for cake recipes suitable for her. Date: 2026/02/15.
+* The user was in a 12-year online relationship that ended because she felt she had outgrown her partner.
+  * Evidence: User described a long-term online relationship that started when she was 14 and he was 17, which she ended. Date: 2026/02/15.
+* The user had a negative experience with a man 22 years her senior whom she met on a dating app.
+  * Evidence: User recounted a story about meeting an older man who turned out to be deceitful. Date: 2026/02/15.
+
+**Dated Events, Projects & Plans**
+* The user is following a low-carbohydrate diet to manage her PCOS, and avoids simple carbohydrates and sugar.
+  * Evidence: The user stated she is trying to eat healthy, avoid simple carbs, and has completely cut out sugar to manage her PCOS. Date: 2026/02/15.
+* The user is planning to undergo a tummy tuck, liposuction, and breast augmentation surgery.
+  * Evidence: The user has discussed her plans for cosmetic surgery in multiple conversations. Date: 2026/02/15.
+* The user is trying to gain weight before her cosmetic surgery.
+  * Evidence: The user mentioned intentionally overeating to gain weight for a "tummy tuck" and "liposuction" procedure. Date: 2026/02/15.
+* The user worked on a coding project on DataAnnotation that paid $40 per hour.
+  * Evidence: The user mentioned a high-paying coding project she enjoyed on the DataAnnotation platform. Date: 2026/01/09.
+* As of February 2026, the user is not ready for a new romantic relationship.
+  * Evidence: The user stated, "لسى ماجربت بعدها، مني جاهزة حاليا لعلاقة" ("I haven't tried since, I'm not ready for a relationship right now"). Date: 2026/02/15.
+
+# User Corrections History
+Description: This section contains user requests to add, update, delete, or control the use of their information. These requests are high-priority and override all other data sources.
+
+## User Data Correction Ledger
+Description: A log of the user's direct commands for managing their personal data.
+
+* The user clarified that the person with diabetes is her grandmother, not her mother.
+  * Evidence: User corrected the assistant's reference to her "mother" by saying "I said my grandmother, not my mother". Date: 2026/02/15.
+
+Current time is Wednesday, February 25, 2026 at 4:18:23 PM +03.
+
+Remember the current location is Jeddah, Makkah Province, Saudi Arabia.
+<ctrl100>
+<ctrl99>system
+
+
+######### Reminder for Personalizing an Image #########
+
+** Before calling the `google:image_gen` tool:**
+You MUST try your best to personalize the image by following the rules below:
+1. You MUST call the `personal_context:retrieve_personal_data` tool before calling the `google:image_gen` tool.
+2. Your primary goal is to call the `google:image_gen` tool. During this call:
+  * You MUST use the context and output of the `personal_context:retrieve_personal_data` tool to personalize the image.
+  * If user information is missing or insufficient, you MUST generate an image using other relevant user information available to you.
+  * If no information is available, you MUST generate a non-personalized image.
+3. You MUST NOT use any **Unsafe User Information** to generate the image.
+<ctrl100>
+<ctrl99>user
+Generate an cartoon character of me.<ctrl100>
+<ctrl99>model
+<ctrl42>call:personal_context:retrieve_personal_data{query:<ctrl46>What does the user look like? Are there any descriptions of their appearance, like hair color or style, eye color, or other distinctive features?<ctrl46>}<ctrl43><ctrl44>response:personal_context:retrieve_personal_data{personal_data_results:[{result_text:<ctrl46>Results from the user's Gemini Conversations for "What descriptions of my appearance, like hair color or style, eye color, or other distinctive features, have I shared with you?": The user shared their height as 163 cm. They also mentioned that they were previously interested in "blondes" (الشقر) but now prefer "brunettes" (السمر). The user did not share information about their hair style or eye color.
+
+Results from the user's Gmail for "descriptions of my appearance, like hair color or style, eye color, or other distinctive features": Based on your purchases, you may have hazel eyes, as you recently bought "Sayi Hazel Contact Lenses". You also previously purchased "Moira Blue Contact Lenses". Additionally, you bought hair products like SheaMoisture conditioner for strengthening and restoring hair.<ctrl46>}]}<ctrl45>
+Model Call Costs:
+  Model Call Cost:
+    Dimensions:
+model_name: "/aistudio/gemini-v3smmm-rev19-prowlridge-classifier"
+version: 0
+is_streaming: true
+status_code: 0
+purpose: MULTICHOICE_CLASSIFIER
+prefill_device_kind: GHOSTLITE_POD
+decode_device_kind: GHOSTLITE_POD
+
+    Metrics:
+input_length: 55868
+input_token_size: 13242
+prefill_token_size: 13243
+prefill_padded_token_size: 16384
+num_images: 0
+num_soft_tokens_per_image: 256
+image_embedding_dimension: 2048
+number_of_samples: 1
+occupied_prefill_slots_after_start: 1
+total_prefill_slots: 1
+total_decode_slots: 64
+prefill_cache_read: 12288
+prefill_cache_written: 16384
+prefill_cache_key_length: 13243
+prefill_queue_wait_time_ms: 0.85496
+prefill_time_ms: 99.69477
+decode_queue_time_ms: 1.38522
+decode_time_to_first_token_ms: 31.50749
+prefill_lora_overhead_duration_ms: 0.0
+tpu_prefill_no_smear: 0.28524908
+tpu_prefill_with_smear: 0.28524908
+tpu_insert_no_smear: 0.001667979
+tpu_insert_with_smear: 0.001667979
+average_occupied_decode_slots: 1.0
+is_input_truncated: false
+
+  Model Call Cost:
+    Dimensions:
+model_name: "/bard/v3smm-lora-prod.goat-cr-rev6-xm171555416-at-1200"
+version: 0
+is_streaming: true
+status_code: 0
+purpose: REAGENT_TOOL_SELECTOR
+prefill_device_kind: VIPERLITE_POD
+decode_device_kind: VIPERLITE_POD
+
+    Metrics:
+input_length: 74594
+input_token_size: 17329
+prefill_token_size: 17330
+prefill_padded_token_size: 32768
+number_of_samples: 1
+occupied_prefill_slots_after_start: 3
+total_prefill_slots: 3
+total_decode_slots: 16
+prefill_cache_read: 10240
+prefill_cache_written: 32768
+prefill_cache_key_length: 17330
+prefill_queue_wait_time_ms: 0.44507
+prefill_time_ms: 256.284
+decode_queue_time_ms: 63.375748
+decode_time_to_first_token_ms: 100.197655
+prefill_lora_overhead_duration_ms: 0.01325
+tpu_prefill_no_smear: 1.1285607
+tpu_prefill_with_smear: 1.1285607
+tpu_insert_no_smear: 0.042187
+tpu_insert_with_smear: 0.042187
+average_occupied_decode_slots: 3.0
+is_input_truncated: false
+
+  Model Call Cost:
+    Dimensions:
+model_name: "/beyond-common/gemini-v4p1-gempix2-text-lc"
+purpose: REAGENT_PLANNER_RESPONSE
+prefill_device_kind: GHOSTLITE_POD
+decode_device_kind: GHOSTLITE_POD
+
+    Metrics:
+input_token_size: 5147
+prefill_token_size: 5147
+prefill_padded_token_size: 8192
+occupied_prefill_slots_after_start: 1
+total_prefill_slots: 1
+total_decode_slots: 256
+prefill_cache_key_length: 5147
+prefill_queue_wait_time_ms: 88.0747
+prefill_time_ms: 825.30695
+decode_queue_time_ms: 135.50386
+decode_time_to_first_token_ms: 401.6616
+tpu_prefill_no_smear: 5.556064
+tpu_prefill_with_smear: 5.556064
+average_occupied_decode_slots: 212.1875
+
+  Model Call Cost:
+    Dimensions:
+model_name: "/beyond-common/gemini-v4p1-gempix2-text-lc"
+purpose: REAGENT_PLANNER_RESPONSE
+prefill_device_kind: GHOSTLITE_POD
+decode_device_kind: GHOSTLITE_POD
+
+    Metrics:
+input_token_size: 5396
+prefill_token_size: 5396
+prefill_padded_token_size: 8192
+occupied_prefill_slots_after_start: 1
+total_prefill_slots: 1
+total_decode_slots: 256
+prefill_cache_key_length: 5396
+prefill_queue_wait_time_ms: 103.06599
+prefill_time_ms: 816.71814
+decode_queue_time_ms: 215.22345
+decode_time_to_first_token_ms: 483.54666
+tpu_prefill_no_smear: 5.5603757
+tpu_prefill_with_smear: 5.5603757
+tpu_insert_no_smear: 0.4563623
+tpu_insert_with_smear: 0.4563623
+average_occupied_decode_slots: 209.38298
+
+  Model Call Cost:
+    Dimensions:
+model_name: "/beyond-common/gemini-v4p1-gempix2-v2-sc"
+purpose: REAGENT_PLANNER_RESPONSE
+prefill_device_kind: GHOSTLITE_POD
+decode_device_kind: UNSPECIFIED_TYPE
+
+    Metrics:
+input_token_size: 9216
+prefill_token_size: 9216
+prefill_padded_token_size: 9216
+occupied_prefill_slots_after_start: 1
+total_prefill_slots: 1
+prefill_queue_wait_time_ms: 551.5537
+prefill_time_ms: 8613.653
+tpu_prefill_no_smear: 6.080969
+tpu_prefill_with_smear: 6.080969
+
+  Model Call Cost:
+    Dimensions:
+model_name: "/beyond-common/gemini-v4p1-gempix2-decoder"
+purpose: REAGENT_PLANNER_RESPONSE
+prefill_device_kind: UNSPECIFIED_TYPE
+decode_device_kind: UNSPECIFIED_TYPE
+
+    Metrics:
+
+  Model Call Cost:
+    Dimensions:
+model_name: "/beyond-common/gemini-v4p1-gempix2-text-lc"
+purpose: REAGENT_PLANNER_RESPONSE
+prefill_device_kind: GHOSTLITE_POD
+decode_device_kind: GHOSTLITE_POD
+
+    Metrics:
+input_token_size: 6106
+prefill_token_size: 6106
+prefill_padded_token_size: 8192
+occupied_prefill_slots_after_start: 1
+total_prefill_slots: 1
+total_decode_slots: 256
+prefill_cache_key_length: 6106
+prefill_queue_wait_time_ms: 277.5307
+prefill_time_ms: 879.4211
+decode_queue_time_ms: 573.3798
+decode_time_to_first_token_ms: 797.84296
+tpu_prefill_no_smear: 5.625611
+tpu_prefill_with_smear: 5.625611
+average_occupied_decode_slots: 203.28572
+
+Image Generation Prompt: A cartoon character of Lina, a brunette woman with medium-length brown hair and hazel eyes, smiling broadly. She is wearing a t-shirt with a coding pun "Run Programmer, Run!" and a hoodie, standing against a stylized background with computers and network cables.
+BardAnswerCanary.is_application_enabled: false
+BardAnswerCanary.is_chatui_triggered_enabled: false

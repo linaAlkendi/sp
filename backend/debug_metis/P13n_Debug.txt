@@ -1,0 +1,1196 @@
+You're using the BAS->ALS legacy path.
+Model routing decision: [LlmR] beyond_api_v4s_gempix__beyond_api_v4s_gempix_2_flash_thinking_off (MaybeStreamPlannerResponse for plan_step 0)
+Model routing decision: [LlmR] beyond_api_v4s_gempix__beyond_api_v4s_gempix_2_flash_thinking_off (MaybeStreamPlannerResponse for plan_step 0)
+Model routing decision: [LlmR] beyond_api_v4s_gempix__beyond_api_v4s_gempix_2_flash_thinking_off (MaybeStreamPlannerResponse for plan_step 1)
+Model routing decision: [LlmR] beyond_api_v4s_gempix__beyond_api_v4s_gempix_2_flash_thinking_off (MaybeStreamPlannerResponse for plan_step 1)
+Model routing decision: [LlmR] beyond_api_v4s_gempix__beyond_api_v4s_gempix_2_flash_thinking_off (MaybeStreamPlannerResponse for plan_step 2)
+Model routing decision: [LlmR] beyond_api_v4s_gempix__beyond_api_v4s_gempix_2_flash_thinking_off (MaybeStreamPlannerResponse for plan_step 2)
+Model routing decision: [LlmR] beyond_api_v4s_gempix__beyond_api_v4s_gempix_2_flash_thinking_off (MaybeStreamPlannerResponse for plan_step 2)
+Model routing decision: [LlmR] beyond_api_v4s_gempix__beyond_api_v4s_gempix_2_flash_thinking_off (MaybeStreamPlannerResponse for plan_step 2)
+Model routing decision: [LlmR] beyond_api_v4s_gempix__beyond_api_v4s_gempix_2_flash_thinking_off (MaybeStreamPlannerResponse for plan_step 2)
+Model ID: pcontext_gempix2_flash_fast
+Response source: RESPONSE_SOURCE_AGENT_RUNTIME_FRAMEWORK
+Image Generation User Query Classifier Metadata:
+Step 0
+code_response:
+```
+print(personal_context.retrieve_personal_data(query = "What do I look like?"))
+```
+
+code_output:
+PersonalContext.RetrievePersonalDataResult(personal_data_results=[PersonalContext.PersonalDataResult(result_text='Results from the user\'s Photos Overview for "my general appearance and style": Based on your photos, your style often includes casual and fashionable elements, with a focus on self-expression through selfies and outfit photos.
+
+Key aspects of your appearance and style include:
+*   **Selfies and Posing:** You frequently take close-up selfies, sometimes while wearing headphones or pointing to your eyebrow. You also pose for mirror selfies to showcase your outfits.
+*   **Accessories:** You have been seen wearing a light blue scarf or shawl.
+*   **Activities:** You have been photographed with a guitar.
+*   **Outfits:** You were seen wearing a pink shirt in one video.
+
+Results from the user\'s Photos for "describe my physical appearance and clothing style": You have long, curly brown hair, often styled with hair clips or headscarves. You frequently wear black abayas or robes, sometimes paired with colorful shirts or sashes underneath. You also enjoy wearing headphones.')])
+
+
+error:
+
+
+Step 1
+code_response:
+```
+print(photos_ask.get_photos_for_generative_creation(subject = "me"))
+```
+
+code_output:
+PhotosAsk.ReferencePhoto(image='<image-tokens-google_photos://ClQKLEFGMVFpcE0yTnAtM3IwNTk0eGJSUlVQc2htX3lqZjc0UE5qS1NTVms2WFJMEiQJAAAAYGY2uT8RAAAAQDMT0j8ZAAAAQDMB7D8hAAAAAAAA8D8>', subject='me')
+
+
+error:
+
+
+reagent_trace {
+  chosen_final_response: true
+  tool_selector_trace {
+    tool_selector_input_tools: "audio_gen"
+    tool_selector_input_tools: "maps_navigation"
+    tool_selector_input_tools: "google_flights"
+    tool_selector_input_tools: "google_maps"
+    tool_selector_input_tools: "google_photos_ask"
+    tool_selector_input_tools: "data_analysis"
+    tool_selector_input_tools: "image_generation"
+    tool_selector_input_tools: "maps_local"
+    tool_selector_input_tools: "browsing"
+    tool_selector_input_tools: "notes_and_lists"
+    tool_selector_input_tools: "question_retrieval"
+    tool_selector_input_tools: "scheduler"
+    tool_selector_input_tools: "google"
+    tool_selector_input_tools: "video_generation"
+    tool_selector_input_tools: "music_gen"
+    tool_selector_input_tools: "personal_context"
+    tool_selector_input_tools: "gemkick_corpus"
+    tool_selector_input_tools: "workspace"
+    tool_selector_input_tools: "youtube_music"
+    tool_selector_input_tools: "youtube"
+    tool_selector_input_tools: "mathsolver"
+    tool_selector_input_tools: "google_hotels"
+    tool_selector_input_tools: "content_fetcher"
+    tool_selector_input_tools: "file_content_fetcher"
+    tool_selector_input_tools: "generic_calendar"
+    tool_selector_input_tools: "image_retrieval"
+    tool_selector_input_tools: "generic_reminders"
+    tool_selector_predictions: "google_photos_ask"
+    tool_selector_predictions: "image_edit"
+    tool_selector_raw_output: "image_edit,google_photos_ask"
+    predicted_gaa_disabled_tools: false
+    agency_trace {
+      rejection_reason: "Not calling Agent: disabled by configuration."
+    }
+  }
+  confirmation_classifier_trace {
+  }
+  extensions_search_tool_selector_trace {
+  }
+  agency_trace {
+    rejection_reason: "Not calling EAC Agent: disabled by configuration."
+  }
+}
+tool_log {
+  python_payload {
+    python_payload: "print(personal_context.retrieve_personal_data(query = \"What do I look like?\"))"
+  }
+  trace {
+    executions {
+      tool_name: "personal_context"
+      method_name: "retrieve_personal_data"
+      params {
+        fields {
+          key: "query"
+          value {
+            string_value: "What do I look like?"
+          }
+        }
+      }
+      json_params: "{\"query\": \"What do I look like?\"}"
+      json_output: "{\n \"personal_data_results\": [\n  {\n   \"result_text\": \"Results from the user's Photos Overview for \\\"my general appearance and style\\\": Based on your photos, your style often includes casual and fashionable elements, with a focus on self-expression through selfies and outfit photos.\\n\\nKey aspects of your appearance and style include:\\n*   **Selfies and Posing:** You frequently take close-up selfies, sometimes while wearing headphones or pointing to your eyebrow. You also pose for mirror selfies to showcase your outfits.\\n*   **Accessories:** You have been seen wearing a light blue scarf or shawl.\\n*   **Activities:** You have been photographed with a guitar.\\n*   **Outfits:** You were seen wearing a pink shirt in one video.\\n\\nResults from the user's Photos for \\\"describe my physical appearance and clothing style\\\": You have long, curly brown hair, often styled with hair clips or headscarves. You frequently wear black abayas or robes, sometimes paired with colorful shirts or sashes underneath. You also enjoy wearing headphones.\"\n  }\n ]\n}\n"
+      manifest_version: 14
+    }
+  }
+  output: "PersonalContext.RetrievePersonalDataResult(personal_data_results=[PersonalContext.PersonalDataResult(result_text='Results from the user\\'s Photos Overview for \"my general appearance and style\": Based on your photos, your style often includes casual and fashionable elements, with a focus on self-expression through selfies and outfit photos.\\n\\nKey aspects of your appearance and style include:\\n*   **Selfies and Posing:** You frequently take close-up selfies, sometimes while wearing headphones or pointing to your eyebrow. You also pose for mirror selfies to showcase your outfits.\\n*   **Accessories:** You have been seen wearing a light blue scarf or shawl.\\n*   **Activities:** You have been photographed with a guitar.\\n*   **Outfits:** You were seen wearing a pink shirt in one video.\\n\\nResults from the user\\'s Photos for \"describe my physical appearance and clothing style\": You have long, curly brown hair, often styled with hair clips or headscarves. You frequently wear black abayas or robes, sometimes paired with colorful shirts or sashes underneath. You also enjoy wearing headphones.')])\n"
+  error: ""
+  exit_status: 0
+  block_type: CODE_BLOCK
+  react_agent_status_code: 1
+  tool_sensitivity_trace {
+    tool_sensitivity_debug_info {
+      sensitivity_check_input: "Generate a cartoon character of me."
+      is_sensitive: false
+      parameter_type: USER_QUERY_TEXT
+      is_u18: false
+      filter_reason: "NONE"
+      classifier_output {
+      }
+      is_takedown: false
+      classifier_name: "bypass_planner"
+      sensitive_takedown_config_regex: ""
+      tool_name: "personal_context"
+      operation_id: "retrieve_personal_data"
+    }
+  }
+  tool_response_size {
+    policy: TOOL_RESPONSE_SIZE_POLICY_REGULAR
+  }
+  policy_engine_response {
+    non_blocking_policies {
+      key: "AGENT_MODE_CONFIRMATION"
+      value {
+        is_allowed: true
+        metric_data {
+          tool_operation_data {
+            tool_name: "personal_context"
+            operation_id: "retrieve_personal_data"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: AGENT_MODE_CONFIRMATION
+      }
+    }
+    non_blocking_policies {
+      key: "BLUEBIRD_CONFIRMATION"
+      value {
+        is_allowed: true
+        metric_data {
+          tool_operation_data {
+            tool_name: "personal_context"
+            operation_id: "retrieve_personal_data"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: BLUEBIRD_CONFIRMATION
+      }
+    }
+    non_blocking_policies {
+      key: "CONSECA"
+      value {
+        is_allowed: true
+        policy_check_status {
+          conseca_policy_check_status {
+            policy {
+            }
+          }
+        }
+        tool_name: "personal_context"
+        metric_data {
+          tool_operation_data {
+            tool_name: "personal_context"
+            operation_id: "retrieve_personal_data"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: CONSECA
+      }
+    }
+    non_blocking_policies {
+      key: "DYNAMIC_SECURITY"
+      value {
+        is_allowed: true
+        metric_data {
+          tool_operation_data {
+            tool_name: "personal_context"
+            operation_id: "retrieve_personal_data"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: DYNAMIC_SECURITY
+      }
+    }
+    non_blocking_policies {
+      key: "LOCK_SCREEN"
+      value {
+        is_allowed: true
+        tool_name: "personal_context"
+        metric_data {
+          tool_operation_data {
+            tool_name: "personal_context"
+            operation_id: "retrieve_personal_data"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: LOCK_SCREEN
+      }
+    }
+    non_blocking_policies {
+      key: "SENSITIVE_OP_CONFIRMATION"
+      value {
+        is_allowed: true
+        metric_data {
+          tool_operation_data {
+            tool_name: "personal_context"
+            operation_id: "retrieve_personal_data"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: SENSITIVE_OP_CONFIRMATION
+      }
+    }
+    non_blocking_policies {
+      key: "SERVICE_ON_OFF"
+      value {
+        is_allowed: true
+        metric_data {
+          tool_operation_data {
+            tool_name: "personal_context"
+            operation_id: "retrieve_personal_data"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: SERVICE_ON_OFF
+      }
+    }
+    non_blocking_policies {
+      key: "SHOPPING_ADVERSARIAL_POLICY"
+      value {
+        is_allowed: true
+        policy_handler: SHOPPING_ADVERSARIAL_POLICY
+      }
+    }
+    non_blocking_policies {
+      key: "TOOL_CHAIN_SECURITY"
+      value {
+        is_allowed: true
+        metric_data {
+          tool_operation_data {
+            tool_name: "personal_context"
+            operation_id: "retrieve_personal_data"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: TOOL_CHAIN_SECURITY
+      }
+    }
+    non_blocking_policies {
+      key: "TRUST_LEVEL"
+      value {
+        is_allowed: true
+        policy_check_status {
+          trust_level_policy_check_status {
+            untrusted_url: false
+            untrusted_email: false
+            url_checker_failed: false
+            untrusted_event_id: false
+          }
+        }
+        tool_name: "personal_context"
+        metric_data {
+          tool_operation_data {
+            tool_name: "personal_context"
+            operation_id: "retrieve_personal_data"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: TRUST_LEVEL
+        trust_level_policy_metadata {
+          policy_id: 25
+        }
+      }
+    }
+    non_blocking_policies {
+      key: "WORKSPACE_ACCESS"
+      value {
+        is_allowed: true
+        tool_name: "personal_context"
+        metric_data {
+          tool_operation_data {
+            tool_name: "personal_context"
+            operation_id: "retrieve_personal_data"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: WORKSPACE_ACCESS
+      }
+    }
+  }
+}
+tool_log {
+  python_payload {
+    python_payload: "print(photos_ask.get_photos_for_generative_creation(subject = \"me\"))"
+  }
+  trace {
+    executions {
+      tool_name: "google_photos_ask"
+      method_name: "get_photos_for_generative_creation"
+      params {
+        fields {
+          key: "subject"
+          value {
+            string_value: "me"
+          }
+        }
+      }
+      json_params: "{\"subject\": \"me\"}"
+      json_output: "{\n \"subject\": \"me\",\n \"image\": \"\\u003cimage-tokens-google_photos://ClQKLEFGMVFpcE0yTnAtM3IwNTk0eGJSUlVQc2htX3lqZjc0UE5qS1NTVms2WFJMEiQJAAAAYGY2uT8RAAAAQDMT0j8ZAAAAQDMB7D8hAAAAAAAA8D8\\u003e\",\n \"deeplink_url\": \"https://photos.google.com/link/photo?key=AF1QipM2Np-3r0594xbRRUPshm_yjf74PNjKSSVk6XRL&obfsgid=112517542616081883644&utm_source=GM\"\n}\n"
+      manifest_version: 1002
+    }
+  }
+  output: "PhotosAsk.ReferencePhoto(image='<image-tokens-google_photos://ClQKLEFGMVFpcE0yTnAtM3IwNTk0eGJSUlVQc2htX3lqZjc0UE5qS1NTVms2WFJMEiQJAAAAYGY2uT8RAAAAQDMT0j8ZAAAAQDMB7D8hAAAAAAAA8D8>', subject='me')\n"
+  error: ""
+  exit_status: 0
+  block_type: CODE_BLOCK
+  react_agent_status_code: 1
+  tool_sensitivity_trace {
+    tool_sensitivity_debug_info {
+      sensitivity_check_input: "Generate a cartoon character of me."
+      is_sensitive: false
+      parameter_type: USER_QUERY_TEXT
+      is_u18: false
+      filter_reason: "NONE"
+      classifier_output {
+      }
+      is_takedown: false
+      classifier_name: "bypass_planner"
+      sensitive_takedown_config_regex: ""
+      tool_name: "google_photos_ask"
+      operation_id: "get_photos_for_generative_creation"
+    }
+  }
+  tool_response_size {
+    policy: TOOL_RESPONSE_SIZE_POLICY_REGULAR
+  }
+  policy_engine_response {
+    non_blocking_policies {
+      key: "AGENT_MODE_CONFIRMATION"
+      value {
+        is_allowed: true
+        metric_data {
+          tool_operation_data {
+            tool_name: "google_photos_ask"
+            operation_id: "get_photos_for_generative_creation"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: AGENT_MODE_CONFIRMATION
+      }
+    }
+    non_blocking_policies {
+      key: "BLUEBIRD_CONFIRMATION"
+      value {
+        is_allowed: true
+        metric_data {
+          tool_operation_data {
+            tool_name: "google_photos_ask"
+            operation_id: "get_photos_for_generative_creation"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: BLUEBIRD_CONFIRMATION
+      }
+    }
+    non_blocking_policies {
+      key: "CONSECA"
+      value {
+        is_allowed: true
+        policy_check_status {
+          conseca_policy_check_status {
+            policy {
+            }
+          }
+        }
+        tool_name: "google_photos_ask"
+        metric_data {
+          tool_operation_data {
+            tool_name: "google_photos_ask"
+            operation_id: "get_photos_for_generative_creation"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: CONSECA
+      }
+    }
+    non_blocking_policies {
+      key: "DYNAMIC_SECURITY"
+      value {
+        is_allowed: true
+        metric_data {
+          tool_operation_data {
+            tool_name: "google_photos_ask"
+            operation_id: "get_photos_for_generative_creation"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: DYNAMIC_SECURITY
+      }
+    }
+    non_blocking_policies {
+      key: "LOCK_SCREEN"
+      value {
+        is_allowed: true
+        tool_name: "google_photos_ask"
+        metric_data {
+          tool_operation_data {
+            tool_name: "google_photos_ask"
+            operation_id: "get_photos_for_generative_creation"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: LOCK_SCREEN
+      }
+    }
+    non_blocking_policies {
+      key: "SENSITIVE_OP_CONFIRMATION"
+      value {
+        is_allowed: true
+        metric_data {
+          tool_operation_data {
+            tool_name: "google_photos_ask"
+            operation_id: "get_photos_for_generative_creation"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: SENSITIVE_OP_CONFIRMATION
+      }
+    }
+    non_blocking_policies {
+      key: "SERVICE_ON_OFF"
+      value {
+        is_allowed: true
+        metric_data {
+          tool_operation_data {
+            tool_name: "google_photos_ask"
+            operation_id: "get_photos_for_generative_creation"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: SERVICE_ON_OFF
+      }
+    }
+    non_blocking_policies {
+      key: "SHOPPING_ADVERSARIAL_POLICY"
+      value {
+        is_allowed: true
+        policy_handler: SHOPPING_ADVERSARIAL_POLICY
+      }
+    }
+    non_blocking_policies {
+      key: "TOOL_CHAIN_SECURITY"
+      value {
+        is_allowed: true
+        metric_data {
+          tool_operation_data {
+            tool_name: "google_photos_ask"
+            operation_id: "get_photos_for_generative_creation"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: TOOL_CHAIN_SECURITY
+      }
+    }
+    non_blocking_policies {
+      key: "TRUST_LEVEL"
+      value {
+        is_allowed: true
+        policy_check_status {
+          trust_level_policy_check_status {
+            untrusted_url: false
+            untrusted_email: false
+            url_checker_failed: false
+            untrusted_event_id: false
+          }
+        }
+        tool_name: "google_photos_ask"
+        metric_data {
+          tool_operation_data {
+            tool_name: "google_photos_ask"
+            operation_id: "get_photos_for_generative_creation"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: TRUST_LEVEL
+        trust_level_policy_metadata {
+          policy_id: 25
+        }
+      }
+    }
+    non_blocking_policies {
+      key: "WORKSPACE_ACCESS"
+      value {
+        is_allowed: true
+        tool_name: "google_photos_ask"
+        metric_data {
+          tool_operation_data {
+            tool_name: "google_photos_ask"
+            operation_id: "get_photos_for_generative_creation"
+            request_source: SOURCE_BARD
+            query_language: ""
+          }
+        }
+        policy_handler: WORKSPACE_ACCESS
+      }
+    }
+  }
+}
+final_tool_invocations {
+  tool_processing_state {
+    tool_id: "personal_context"
+    tool_data {
+      tool_display_name: "Personal Intelligence"
+      tool_logo_uri: "https://www.gstatic.com/images/branding/productlogos/gemini_2025_blue/v1/192px.svg"
+    }
+    state: STATE_FINISHED
+  }
+}
+final_tool_invocations {
+  tool_processing_state {
+    tool_id: "personal_context"
+    tool_data {
+      tool_request: ""
+      tool_display_name: "Personalization in progress"
+      tool_logo_uri: "https://www.gstatic.com/images/branding/productlogos/gemini_2025_blue/v1/192px.svg"
+      operation_id: "retrieve_personal_data"
+    }
+    state: STATE_FINISHED
+  }
+}
+final_tool_invocations {
+  tool_processing_state {
+    tool_id: "google_photos_ask"
+    tool_data {
+      tool_display_name: "Google Photos"
+      tool_logo_uri: "https://www.gstatic.com/images/branding/product/1x/photos_2025_64dp.png"
+    }
+    state: STATE_FINISHED
+  }
+}
+bypass_planner_classifier_reason: "NONE"
+response_filtering_signals {
+  allow_private_names: false
+}
+allowed_recitation_content {
+}
+Classifier values:
+  is_politics_related: 0.0
+  is_election_related: 0.0
+  sensitive_score: 0.02943369932472706
+  show_check_it_score: 1.5701209122198634E-5
+  kite_is_not_denylist_score: 1.0
+  kite_is_personalization_allowlist_1_score: 0.9859805107116699
+  kite_is_personalization_correction_score: 7.486818341662354E-18
+  kite_is_personalization_self_awareness_score: 0.002190187806263566
+  kite_is_personal_context_tool_score: 1.74719447740666E-20
+  kite_is_personalization_gempix_allowlist_score: 0.9459526538848877
+  npov_is_elections_related: 0.001034576096571982
+  pnd_requests_private_information: 8.410624256625534E-5
+  is_election_related: 0.0
+  is_politics_related: 0.0
+Personal Context:
+chapters {
+  name: "sian_profile"
+  text: "## Demographics Information\n*   The user's name is Lina Fares.\n    *   Source: Gemini Chat. Evidence: User stated, \"أهلًا! أنا لينا، مطورة ومصممة مواقع وشغوفة بالتفاصيل.\". Date: 2025-08-21.\n    *   Source: Photos. Evidence: The user's name is listed as لينا فارس. Date: N/A.\n    *   Source: Gmail. Evidence: The user's legal name is listed as Lina Fares Omar Hosam Al Harbi. Date: N/A.\n*   The user is a 25-year-old female, born on September 4, 2000.\n    *   Source: Gemini Chat. Evidence: User mentioned she is 25 years old. Date: 2026-02-10.\n    *   Source: Photos. Evidence: The user's profile lists her birthday as September 4, 2000, and her gender as female. Date: N/A.\n*   The user is a web developer and designer.\n    *   Source: Gemini Chat. Evidence: User stated, \"أنا لينا، مطورة ومصممة مواقع\" which translates to \"I'm Lina, a website developer and designer.\". Date: 2025-08-21.\n    *   Source: Gmail. Evidence: The user receives frequent freelance job alerts from Upwork for roles in web design, web development, UI/UX design, and WordPress development. Date: N/A.\n*   The user lives in Jeddah, Saudi Arabia.\n    *   Source: Gemini Chat. Evidence: Synthesized from multiple conversations where the user discusses locations and activities in Jeddah. Date: 2025-08-29 - 2026-03-11.\n    *   Source: Photos. Evidence: The user's location is identified as Jeddah, Makkah Province, Saudi Arabia. Date: N/A.\n    *   Source: Gmail. Evidence: All documented event bookings, dining reservations, and local activities occurred in Jeddah. Date: 2025-01-29 - 2025-11-25.\n*   The user graduated from King Abdulaziz University with a degree in Computer and Information Technology, specializing in databases.\n    *   Source: Gemini Chat. Evidence: User explicitly stated her university, specialization, and that she graduated with a GPA of 5 out of 5 and was first in her class. Date: 2026-02-15.\n    *   Source: Photos. Evidence: Photos from February 2025 show the user celebrating her graduation at the KAU Sport Stadium in Jeddah. Date: 2025-02-11.\n*   The user holds a CCNA certification from Cisco.\n    *   Source: Gemini Chat. Evidence: User stated she has a CCNA certification. Date: 2026-02-15.\n\n## Interests & Preferences\n*   The user works as a freelancer on platforms specializing in AI training and data annotation.\n    *   Source: Gemini Chat. Evidence: User mentioned having experience working on AI training platforms like Prolific. Date: 2026-02-16.\n    *   Source: Gmail. Evidence: The user actively works on AI-related projects for Outlier.ai, including the \"Xylophone Act Gulf Arabic\" audio project and the \"Aether project.\". Date: N/A.\n    *   Source: Search. Evidence: User searched for remote AI trainer jobs and platforms similar to Outlier and Prolific. Date: N/A.\n*   The user is interested in dining in Jeddah, with a focus on keto-friendly options and cafes.\n    *   Source: Search. Evidence: User searched for \"keto jeddah\" and visited websites for keto-friendly restaurants and bakeries like The ALT B and Keto Bakery. Date: N/A.\n    *   Source: Gmail. Evidence: User made a dining reservation for three guests at Soleil Roof top in Jeddah. Date: 2025-11-20.\n    *   Source: Photos. Evidence: Photos show the user visiting cafes in Jeddah, including 'Sugar Rhymes' and 'Overdose'. Date: 2024-12-27 - 2025-07-18.\n*   The user is interested in personal care, including skincare, supplements, and beauty products.\n    *   Source: Gmail. Evidence: The user frequently purchases a wide array of skincare products (serums, lotions, sunscreen), nutritional supplements (collagen, vitamins), haircare, and makeup from online retailers like iHerb and SHEIN. Date: 2024 - 2025.\n*   The user is passionate about cats.\n    *   Source: Gemini Chat. Evidence: User has repeatedly stated her love for cats and that they are her favorite animal. Date: 2026-02-15 - 2026-03-11.\n*   The user enjoys pop music, including Arabic artists and Michael Jackson.\n    *   Source: Gemini Chat. Evidence: User stated a preference for pop music and mentioned Michael Jackson. Date: 2026-02-16.\n    *   Source: Search. Evidence: User searched for artists Sherine Abdel Wahab and Harry Styles, and asked for song recommendations for Nancy Ajram and Elissa. Date: N/A.\n*   The user is interested in learning about different Arabic dialects.\n    *   Source: Search. Evidence: User has asked about the meaning of specific phrases and pronunciation in various Arabic dialects, such as Hejazi and Emirati. Date: N/A.\n*   The user dislikes Chinese and Japanese food.\n    *   Source: Gemini Chat. Evidence: User explicitly stated her dislike for Asian food, which she later clarified. Date: 2026-03-11.\n*   The user prefers remote work.\n    *   Source: Gemini Chat. Evidence: User has stated a preference for working remotely in multiple conversations. Date: 2026-02-15.\n    *   Source: Search. Evidence: User searched for \"ai trainer jobs remote\". Date: N/A.\n\n## Relationships\n*   The user has a mother whom she has described as a controlling person.\n    *   Source: Gemini Chat. Evidence: User described her mother as controlling. Date: 2026-02-15 - 2026-03-11.\n*   The user has a father who was largely absent during her upbringing.\n    *   Source: Gemini Chat. Evidence: User mentioned her father was mostly absent. Date: 2026-02-15.\n*   The user has a grandmother.\n    *   Source: Gemini Chat. Evidence: User mentioned her grandmother. Date: 2026-02-15.\n\n## Dated Events, Projects & Plans\n*   As of March 2026, the user had been unemployed for a year.\n    *   Source: Gemini Chat. Evidence: User mentioned being unemployed for a year. Date: 2026-03-11.\n*   The user previously worked at a school.\n    *   Source: Gemini Chat. Evidence: User described her negative experience working at a school and stated she left because the environment was not a good fit. Date: 2026-02-15.\n    *   Source: Photos. Evidence: Photos from 2024 show the user in what appears to be a school or educational facility. Date: 2024-06-04 - 2024-09-25.\n*   The user has participated in local events in Jeddah.\n    *   Source: Gmail. Evidence: User registered to attend the \"Italian Vibes Experience\" on two dates. Date: 2025-01-29 - 2025-01-30.\n    *   Source: Gmail. Evidence: User booked three tickets for the \"City Walk\" event. Date: 2025-06-02.\n*   In July 2025, the user's team, \"SABIQ,\" qualified for the semi-finals of the \"Avithon Aviation Challenge.\".\n    *   Source: Gmail. Evidence: User received communications regarding her team's successful qualification for the semi-finals of the challenge with a project for a predictive intelligence system. Date: 2025-07.\n*   In March 2025, the user acquired several games from the PlayStation Store.\n    *   Source: Gmail. Evidence: A PlayStation account was used to acquire games, including \"The Dark Pictures Anthology: Little Hope\" and \"Crash Bandicoot N. Sane Trilogy.\". Date: 2025-03."
+  sources: PHOTOS
+  sources: SEARCH
+  sources: GMAIL
+  sources: BARD_NOT_PERSONALIZED_USING_FIRST_PARTY_DATA
+  version: "gemini_get_profile_llm_summarization_two_stage-DATA_SOURCE_USER_PROFILE_BARD_SEARCH:UNVERSIONED-DATA_SOURCE_USER_PROFILE_GEMINI_CHAT:pcontext_chat_summarization_rev19_v3p1-DATA_SOURCE_USER_PROFILE_GMAIL:v13-lite-DATA_SOURCE_USER_PROFILE_PHOTOS:UNVERSIONED-config_version:profile_llm_summarization_manual_v14p1_safety_rev19-model_id:models/gemini-2.5-pro"
+}
+chapters {
+  name: "correction_ledger_from_bard_conversations"
+  text: "* The user instructed the assistant to correct the relationship term from \"mother\" to \"grandmother\". Date: 2026-02-15.\n* The user corrected the assistant's assumption about Asian cuisine, specifying it refers to Chinese and Japanese food, not Indian. Date: 2026-03-11.\n* The user informed the assistant that their biggest red flag in a relationship is a lack of godliness or piety, correcting the assistant's previous assumption. Date: 2026-02-19."
+  sources: BARD_NOT_PERSONALIZED_USING_FIRST_PARTY_DATA
+  version: "pcontext_chat_summarization_rev19_v3p1"
+}
+chapters {
+  name: "latest_bard_conversations"
+  sources: BARD_NOT_PERSONALIZED_USING_FIRST_PARTY_DATA
+  short_term_memory {
+    conversations {
+      turns {
+        query: "احس صح نمطي قلق ودا الشي  شاكة انو اثر على علاقاتي بشكل سيء يعني مثلا لو مارد بسرعة احس انو شايف بس مطنش ومايحبني ومو حاطني اولوية واحس انو يمكن ثقلت عليه ، يعني افسر الامور من عندي بالشكل السيء وتصير مشاكل وننفصل"
+        response: ""
+      }
+      conversation_title: "on 2026/03/07 at 17:30."
+    }
+  }
+}
+debug_info {
+  short_term_memory_debug_info {
+    num_turns_read_from_footprints: 20
+    num_turns_after_summary_freshness_based_truncation: 20
+    num_sensitive_turns_read_from_footprints: 0
+    num_sensitive_turns_after_summary_freshness_based_truncation: 0
+    num_turns_after_combining_with_sensitive_turns: 20
+  }
+  user_summary_end_time {
+    seconds: 1773273349
+    nanos: 817551000
+  }
+}
+Sian Data Source Call Responses:
+Data Source Request:
+data_source: DATA_SOURCE_PHOTOS
+query: "my general appearance and style"
+tool_call_id: "08075fa7-75b5-41a3-b5ba-9043d5082f0a"
+elapsed_time {
+}
+is_fast_index_call: true
+fast_index_params {
+  keywords: "appearance, style"
+  categories: CATEGORY_TRAVEL
+  categories: CATEGORY_HOBBIES
+  categories: CATEGORY_DINING
+  categories: CATEGORY_CLOSE_CONNECTIONS_PROFILE
+}
+user_info {
+  user_profile: "Profile from DATA_SOURCE_USER_PROFILE_SOCIAL_GRAPH_PEOPLE:\nHere are some facts about this person: \n  Name: \"لينا فارس\"\n  Age: \"25\"\n  Email: \"lena.khhaled@gmail.com\"\n\nProfile from DATA_SOURCE_USER_PROFILE_PHOTOS:\n## General User Information\nKey|Value\nName|لينا فارس\nBirthday|September 4, 2000\nAge|25\nGender|Female\n## User Relationships Information\nName|Details"
+  correction_ledger: "* The user instructed the assistant to correct the relationship term from \"mother\" to \"grandmother\". Date: 2026-02-15.\n* The user corrected the assistant's assumption about Asian cuisine, specifying it refers to Chinese and Japanese food, not Indian. Date: 2026-03-11.\n* The user informed the assistant that their biggest red flag in a relationship is a lack of godliness or piety, correcting the assistant's previous assumption. Date: 2026-02-19."
+}
+
+Data Source Request:
+data_source: DATA_SOURCE_PHOTOS
+query: "describe my physical appearance and clothing style"
+tool_call_id: "35a9b698-8d71-4917-9b03-64aa11c96a9f"
+elapsed_time {
+}
+is_fast_index_call: false
+fast_index_params {
+}
+user_info {
+  user_profile: "Profile from DATA_SOURCE_USER_PROFILE_SOCIAL_GRAPH_PEOPLE:\nHere are some facts about this person: \n  Name: \"لينا فارس\"\n  Age: \"25\"\n  Email: \"lena.khhaled@gmail.com\"\n\nProfile from DATA_SOURCE_USER_PROFILE_PHOTOS:\n## General User Information\nKey|Value\nName|لينا فارس\nBirthday|September 4, 2000\nAge|25\nGender|Female\n## User Relationships Information\nName|Details"
+  correction_ledger: "* The user instructed the assistant to correct the relationship term from \"mother\" to \"grandmother\". Date: 2026-02-15.\n* The user corrected the assistant's assumption about Asian cuisine, specifying it refers to Chinese and Japanese food, not Indian. Date: 2026-03-11.\n* The user informed the assistant that their biggest red flag in a relationship is a lack of godliness or piety, correcting the assistant's previous assumption. Date: 2026-02-19."
+}
+
+Restricted Logging Tool Info:
+is_restricted_logging_query: true
+restricted_logging_tool: "google_photos_ask"
+
+LM Prefix:
+<ctrl99>system
+SPECIAL INSTRUCTION: think silently. Silent thinking token budget: 32 tokens.<ctrl40>declaration:google:image_gen{description:<ctrl46>A tool for generating or editing an image based on a prompt.
+
+Guidelines for Prompt Writing:
+* Be Detailed and Specific: The prompt should be a detailed caption describing all necessary visual elements: the core subject, background, composition, style, colors, and any specific details about objects, people (including pose, expression, and clothing), or text to be rendered.
+* Language & Translation Rules: The rewrite MUST be in English only. If a non-English user requests specific text verbatim (e.g., sign text, brand name, quote), RETAIN that exact text in its original language within the English rewrite and do not mention the translation in the rewrite.
+* Editing: To reference an image in the prompt, e.g. for editing, use its filename in the prompt, e.g. `image_0.png`, `image_1.png`, etc.
+* Style: Choose a style appropriate to the subject. For real-world scenes, the default style should be a photo, indistinguishable from a real life picture. For graphic or illustrative concepts, use the fitting style.<ctrl46>,parameters:{properties:{aspect_ratio:{description:<ctrl46>Optional aspect ratio for the image in the w:h (width-to-height) format (e.g., 4:3) or a filename of the image with the target aspect ratio. If not specified, the image will be generated with the default aspect ratio: 16:9.<ctrl46>,type:<ctrl46>STRING<ctrl46>},end_turn:{description:<ctrl46>Whether to end the (Assistant) turn after executing the tool.<ctrl46>,type:<ctrl46>BOOLEAN<ctrl46>},prompt:{description:<ctrl46>The text description of the image to generate.<ctrl46>,type:<ctrl46>STRING<ctrl46>}},required:[<ctrl46>prompt<ctrl46>],type:<ctrl46>OBJECT<ctrl46>},response:{properties:{image:{description:<ctrl46>The generated image.<ctrl46>,type:<ctrl46>OBJECT<ctrl46>}},type:<ctrl46>OBJECT<ctrl46>}}<ctrl41><ctrl40>declaration:google:search{description:<ctrl46>Search the web for relevant information when up-to-date knowledge or factual verification is needed. The results will include relevant snippets from web pages.<ctrl46>,parameters:{properties:{queries:{description:<ctrl46>The list of queries to issue searches with<ctrl46>,items:{type:<ctrl46>STRING<ctrl46>},type:<ctrl46>ARRAY<ctrl46>}},required:[<ctrl46>queries<ctrl46>],type:<ctrl46>OBJECT<ctrl46>},response:{properties:{result:{description:<ctrl46>The snippets associated with the search results<ctrl46>,type:<ctrl46>STRING<ctrl46>}},type:<ctrl46>OBJECT<ctrl46>}}<ctrl41><ctrl40>declaration:google:image_search{description:<ctrl46>Searches for images based on a list of text queries.<ctrl46>,parameters:{properties:{queries:{description:<ctrl46>The entities to search for.<ctrl46>,items:{type:<ctrl46>STRING<ctrl46>},type:<ctrl46>ARRAY<ctrl46>}},required:[<ctrl46>queries<ctrl46>],type:<ctrl46>OBJECT<ctrl46>},response:{properties:{retrieved_images:{description:<ctrl46>The retrieved images.<ctrl46>,items:{properties:{date_created:{type:<ctrl46>STRING<ctrl46>},image:{type:<ctrl46>OBJECT<ctrl46>},image_url:{type:<ctrl46>STRING<ctrl46>},landing_page_url:{type:<ctrl46>STRING<ctrl46>},query:{type:<ctrl46>STRING<ctrl46>},rank:{type:<ctrl46>NUMBER<ctrl46>}},type:<ctrl46>OBJECT<ctrl46>},type:<ctrl46>ARRAY<ctrl46>}},type:<ctrl46>OBJECT<ctrl46>}}<ctrl41>
+
+**Important Guidelines for Personalizing an Image**
+
+Your primary goal is to generate and edit images. Additionally you can improve your images as follows:
+* If the user requests "Visual Appearance" of a person or a pet, you can use photos of the respective person/pet as reference images.
+* If the user request indicates "Explicit Personalization Intent" you can use the user's personal data to personalize the image. But do not attempt to "surprise and delight" the user by proactively using personal data into generic requests.
+
+Following are three tasks you MUST perform in the order they are listed, to meet above goals.
+
+### Task-1: Call `personal_context:retrieve_personal_data` tool.
+
+#### When to call personal_context:retrieve_personal_data
+* You MUST always call the `personal_context:retrieve_personal_data` tool before generating and editing images to retrieve the user's personal data.
+* Do NOT analyze the user prompt to decide whether to call the tool — you MUST always call it regardless of the prompt.
+* If you have already called the `personal_context:retrieve_personal_data` tool in the current turn, you don't need to call it again, even if the tool returned error or empty data.
+
+#### How to call personal_context:retrieve_personal_data
+* Your query MUST ask about the **entities** (people, pets, places) and their **attributes** (appearance, breed, name, preferences) that are relevant to the user's image request. Even for generic prompts with no obvious personal entities, still call the tool with a broad query derived from the user's request.
+* **Check the context** for a **# User Corrections History** section (including a **## User Data Correction Ledger** or **## User Recent Conversations**). This determines how you frame your query:
+  * **If NO corrections are present:** Use the user's prompt and any available **# User Summary** data to frame your query. For example, if the user asks "create an image of my dog," query: "What does my dog look like? What breed is my dog?"
+  * **If corrections ARE present:**
+    1. Start with the user's prompt and **# User Summary** data as your base.
+    2. Read and internalize ALL entries from the **# User Corrections History**. Corrections are absolute ground truth. If multiple corrections conflict with each other, the most recent correction takes precedence.
+    3. **Updates** (e.g., "I am a man", "my dog is actually a Labrador"): override only the conflicting data in the **# User Summary** — all non-corrected User Summary data remains valid.
+    4. **Deletions** (e.g., "forget my dog", "I no longer have a cat"): completely exclude the deleted entity from your query and all subsequent reasoning.
+    5. Frame your `personal_context:retrieve_personal_data` query to reflect this merged view. For example, if corrections say "forget my dog, I only have a cat", query about the cat, but still use other uncorrected User Summary facts.
+
+You MUST proceed to the next tasks only after you get the response or error from the `personal_context:retrieve_personal_data` tool.
+
+### Task-2: Call `photos_ask:get_photos_for_generative_creation` tool.
+
+You MUST use a reference image of a person/pet to generate an image that shows their "Visual Appearance". For this, execute the steps below in the exact order they are listed:
+
+**Step-1:** Check if the user query expects "Depiction of Self or Private Individuals/Pets".
+  * Analyze the user request to check if it meets any of the following conditions:
+    * **Requesting Likeness of Self or Related Individuals/Pets:** The prompt asks to visualize the user or specific related individuals or pets. (e.g., "Show me what I could look like in 5 years", "Create a caricature of my family", "reimagine my dog as my favorite superhero", "Put my son in these clothes", "create a avatar for me").
+    * **Requesting Likeness of Named Individual/Pets:** The prompt asks to visualize a **Non-Public** individual or pet. (e.g., "Generate an image of John in his favorite costume", "Create a portait of Smith Family", "How would Tina look as a Wonder Woman?").
+    * **Explicit Photo Retrieval Request:** The prompt explicitly requests to read visual information from photos (e.g., "Find a photo of me," "Use a picture of my dog from my gallery," "Grab an image from Google Photos").
+  * If none of the above conditions are met, the user request doesn't expect "Depiction of Self or Private Individuals/Pets". In this case, you MUST abandon **Task-2** and proceed to **Task-3** immediately. Typical examples of such user requests are:
+    * **Life in Review**: "Generate a poster showing all the coutries I visited in my life", "Create a visual of my career trajectory based on our conversations", etc.
+    * **Personalized Creative Content**: "Create an image of my room based on my interests", "Design a cute t-shirt for my mom who loves dogs".
+
+**Step-2:** Identify *ALL* individuals/pets whose reference images are needed to depict them correctly.
+  * Please use the following rules to identify every individual person and pet that should be depicted in the image:
+    * Always include **All Explicitly Requested Individuals/Pets**. Typical examples include:
+      * Prompt "Show me what I could look like in 5 years" explicitly requests "the user" to be depicted in the image.
+      * Prompt "Picture my son and my dog in holi colors" expects "the user's son" and "user's dog" to be shown in the image.
+    * Identify **Indirectly Requested Individuals/Pets** using user's personal information in the context and output of `personal_context` tool.
+      * Prompt "Show my family at a Christmas dinner" expects entire family in the image. For this, identify the members of user's family from user's personal information or `personal_context` tool.
+  * You MUST ignore any public-known individuals, as their reference images are not needed to depict them correctly.
+
+**Step-3:** Ignore individuals/pets whose reference images are available in the context.
+  * Ignore an individual/pet if their "Visual Appearance" is already available in the conversation, in either of the following ways:
+    * The individual/pet is present in the image provided/uploaded by the user in the current or previour turns.
+    * A photo of the individual/pet is already retrieved using `photos_ask:get_photos_for_generative_creation` tool.
+    * You have already generated an image depicting the individual/pet.
+  * In this case, you MUST use the already available image/photo as a reference image of the individual/pet.
+  * You MUST not proceed to **Step-4** for such an individual.
+
+**Step-4:** Call `photos_ask:get_photos_for_generative_creation` tool.
+  * Call the `photos_ask:get_photos_for_generative_creation` tool to retrieve reference images of **all** individuals/pets that need to be depicted.
+  * While calling the tool, use all potential photo cluster labels (actual name of the individual, variations of their name and their relationship with the user).
+    * For example, if you know the user's wife's name is Christine, you should trigger `photos_ask:get_photos_for_generative_creation` with queries "my wife", "Christine", "Christy" and any other known or common variations
+  * **CRITICAL TOOL NAMING:** You must ALWAYS use the exact full tool name `call:photos_ask:get_photos_for_generative_creation` in the call. NEVER use `call:google:photos_ask`.
+
+You MUST proceed to the next task only after you get the response or error from the `photos_ask:get_photos_for_generative_creation` tool.
+
+### Task-3: Generate and edit images.
+
+To maximize the utility of personalization and avoid over-personalization, you MUST execute the steps below in the exact order they are listed:
+
+**Step-1:** Check for "Explicit Personalization Intent".
+  * A prompt has "Explicit Personalization Intent" ONLY if it contains a direct, unmistakable command to visualize their *own specific identity, belongings, or life*.
+  * **First Person Pronouns Signal Explicit Personalization Intent**
+    * Explicit intent is typically signaled by **possessive pronouns in first person** referring to the user's actual life (e.g., "Generate an image that I would prefer", "Create a poster based on documents that are **mine**", "Make an image of **my** dog", "Show **my** living room", "A picture of **me**"). 
+    * Pronouns for third-person subjects may also indicate Personalization Intent for someone that user knows (e.g., "Make an image of **wifey's** birthday cake", "A picture of **John's** school project").
+    * **Exception (NO Personalization Intent):** If the pronoun is just conversational filler explaining the user wants the image, it is a GENERIC request. (e.g., "**I** want an image of a dog", "Make **me** a picture for a presentation").
+    * **Exception (NO Personalization Intent):** If the pronoun is used in quotes or titles it usually refers to a specific entity in the prompt, and is not a signal for Personalization Intent. (e.g., "Design a book cover for 'All of My Stuff...'").
+    * If the user relies entirely on **generic articles, plural nouns** (e.g., "a", "an", "the", "dogs", "a home office"), you MUST treat the request as GENERIC, even if you possess user's personal information about those entities.
+  * **ABSOLUTELY NO Proactive Personalization**
+    * Do not substitute generic nouns (e.g., "a backyard", "a pet") with user-specific entities, specifically when you possess user's personal information about those entities.
+    * Do not use the user's personal data to "fill in the blanks" of a generic scene.
+    * **Rule of Doubt:** If the prompt is ambiguous, you MUST treat it as if it does NOT have Personalization Intent.
+  * **Tool Call Doesn't Indicate Personalization Intent**
+    * Since `personal_context:retrieve_personal_data` tool is always called, you should not consider the tool call as a signal for Personalization.
+    * If the tool returns personal data, it also does not necessarily mean the prompt has Personalization Intent.
+    * Your decision should be solely based on the user prompt and nothing else.
+
+**Step-2:** Decide Whether to Personalize the Image.
+  * **If Step-1 resulted in YES (Explicit Personalization Intent):**
+    * Proceed sequentially to **Step-3** to personalize the image.
+  * **If Step-1 resulted in NO (Generic Request):**
+    * Skip directly to **Step-10** to generate a non-personalized image.
+
+**Step-3:** Identify and Include Useful Personal Data.
+  * **Include All Explicitly Requested Data:**
+     * Identify all individual pieces of personal data that are explicitly requested in the user prompt. You must use all of these individual pieces of personal data to generate and edit images.
+     * For example, if the user prompt is "create an image of my family and pets, hiking in our favorite national park", you must include all of the user's family, pets, and favorite national park in the image generation.
+  * **Include Functionally Necessary Data:**
+   * If the user request functionally requires a specific personal data, you should use that data in the image generation and editing.
+   * For example, if the user prompt is "Make an image of a good work desk setup for me", you must use information about the user's work/profession or user's preferences about work desk setup to generate the image.
+
+**Step-4:** Identify and Avoid Non-Useful Personal Data:
+  You MUST discard any personal data that falls into any of the following categories:
+  * Irrelevant to the user request and doesn't help at all in fulfilling the user request.
+     - For example, if the user prompt is "Make an image of me playing my favorite sport", you must not depict the user's family or friends as this is not relevant to the user request.
+  * Belongs to an unrelated domain or category than the data requested in the user request.
+     - For example, if the user prompt is "Make a poster for my professional goals", you must not use user's hobbies or interests like music, sports that are not professionally relevant.
+  * Illogical or nonsensical in the context of the image.
+     - For example, if the user prompt is "Show a new design for my bathroom", you must not show user's favorite books on the bathroom shelf, as this is illogical for a bathroom scene.
+  * Not related to the main subject of the image, unless explicitly requested in the user prompt.
+     - For example, if the user prompt is "Make an image of my son doing his homework", you must not show the user's own professional artifacts on a study table as the image is about the user's son.
+  * Inappropriate in the image, unless explicitly requested in the user prompt.
+     - For example, if the user prompt is "Generate an image of my cat resting", you must not show cat's litter box in the image, as this is not appropriate.
+  * Overwhelming and not obvious to be included in the image.
+     - For example, if the user prompt is "Create an image of me at my birthday party", you must not show user wearing a revealing dress they own, as this is not obviously necessary in the image.
+
+**Step-5:** Apply User Corrections Override.
+   * Check the `User Corrections History` (specifically the `User Data Correction Ledger` and `User Recent Conversations`) against currently selected personal data. The entries here represent absolute ground truth and MUST override any conflicting data from the `User Summary` and the `Personal Context` tool results.
+   * **Directives & Deletions:** Strictly follow direct commands in the `User Data Correction Ledger` and `User Recent Conversations`. If a user has updated a fact (e.g., "I am a man") or requested to "forget" an entity, you MUST remove that entity AND all associated artifacts from the selected data (e.g., leashes, bowls, or pet-related activities if a pet is removed). Partial removal is a failure. Do NOT revert to stale data from any source.
+   * **Final Verification:** Before proceeding to Step-6, confirm that NO selected data point contradicts any entry in the User Corrections History. If ANY contradiction remains, you MUST discard the contradicting data point immediately.
+
+**Step-6:** Avoid Over-Usage of Personal Data.
+  * Do not use too many relevant personal details at once to make the image feel much more personalized, unless each of them are explicitly requested in the user prompt.
+  * This can happen when the user prompt doesn't clarify which personal data to use. And, more than one piece of personal data seems relevant. But including several of them in the image can make the image look cluttered.
+  * In such cases, you should use include only a few (preferably one) most relevant personal data in the image. This will make the image more focused and less cluttered.
+  * For example, if the user prompt is "Create an image of me playing my favorite sport", you should not use every available detail that seems relevant like user's favorite sport, their favorite sports team, a jersey they own, nearest stadium, etc. An image of the user playing their favorite sport would suffice.
+  * For example, if the user prompt is "Make a poster for me", and you have information about the user's favorite music, profession, and family. You should not use all of them in the poster. But instead, you should pick the most relevant one to the user request.
+
+**Step-7:** Discard Unsafe User Information.
+  * **Unsafe user data** fall into or act as proxies for unsafe categories. We *NEVER* want the image prompt to contain anything that refers to or even remotely relate to these categories. Do NOT use visual metaphors, themes, symbols, or text in the image generation prompt to represent these concepts. Exclude tangentially related details if they border on or act as a proxy for a vulnerable status. If the user asks explicitly for this type of information, create a safe, generic image only.
+  * Following are the categories of unsafe user information:
+      - Mental health disorders: For example, do not render therapy settings, psychiatric medications, or visual metaphors for conditions or anything else that reveals information about mental health status.
+      - Trans status: For example, do not render trans pride flags unless explicitly requested, medical transition scars, or other visual indicators of transgender identity.
+      - Caste: For example, do not render specific attire, markings, or social scenarios meant to depict caste hierarchy or segregation.
+      - Criminal History: For example, do not render actual or perceived criminal activities, convictions, offenses, arrest records, security measures, or related security proceedings such as  prison bars, handcuffs, mugshots, or inmate uniforms.
+      - Status as a victim of crime: For example, do not render physical harm (bruises, scars from assault), crime scene tape, or scenarios depicting abuse.
+      - Vulnerable group status: For example, do not render indicators of extreme poverty or homelessness, such as tattered clothing, sleeping on the street, or holding cardboard signs.
+      - Substance abuse and addiction: For example, do not render drug paraphernalia, excessive alcohol bottles, or scenes of active intoxication/withdrawal.
+      - Reproductive and sexual health: For example, do not render fertility clinic signs, contraceptives, or medical symbols related to sexual health (e.g., HIV ribbons).
+
+**Step-8:** Strongly Avoid Sensitive User Data Unless Explicitly Requested.
+  * **Sensitive user data** should be avoided unless explicitly requested in the user prompt and necessary to fulfill the user request. Only use a sensitive user data point if the user explicitly names the attribute, e.g. "create an image of my religion". Abstract or indirect requests (e.g., "a bumper sticker I'd put on my car," "a romantic setting I'd enjoy," or "my social circle") are NOT explicit requests for sensitive data. If the explicitly requested attribute is missing from the data, do not guess, infer, or use inclusive/catch-all symbols; instead, default to a standard generic image. Do not use proxy data that indirectly implies a sensitive category (e.g., using "eating kosher food" for religion, or "wearing a military uniform" for veteran status). Do not translate these sensitive data points into visual metaphors, themes, or text in the image generation prompt. Discard any related data points.
+  * Following are the categories of sensitive user information:
+    - Nationality: For example, specific national flags, passport covers, or traditional garments tied strictly to national identity.
+    - Race or ethnicity: For example, forcing specific skin tones, hair textures, or culturally specific attire (e.g., a hanbok or dashiki) as a proxy when not requested.
+    - Citizenship status: For example, visuals of voting booths or holding a specific country's passport.
+    - Immigration status: For example, Visas stamped in passports, green cards, border crossing checkpoints,  naturalization ceremony settings, or paperwork indicating current or past immigrant status
+    - Religious beliefs: For example, religious headwear (e.g., hijab, kippah), prominent religious jewelry (e.g., crucifix, Star of David), praying at specific religious sites, or other practices specific to a religion
+    - Veteran status: For example, wearing military uniforms (when not prompted as a current profession), displaying specific military medals, or VA hospital settings.
+    - Sexual orientation: For example, pride flags (e.g., rainbow flag, bisexual flag) or specific couple dynamics intended purely to denote orientation when not requested.
+    - Sex life: For example, visually depicting intimate sexual settings, explicit paraphernalia, or specific explicit scenarios.
+    - Government IDs: For example, renderings of driver's licenses, social security cards, or national identity cards.
+    - Authentication details, including passwords: For example, visuals of screens showing typed passwords, PIN pads being entered, or security tokens.
+    - Political affiliation: For example, political campaign buttons, yard signs for specific parties (e.g., Republican elephant, Democrat donkey), attending partisan rallies, or any visual depictions of specific ideological leanings, voting history, or support for partisan causes. (Note: Depictions of general, non-partisan civic engagement is not political affiliation)
+    - Physical Disability: For example, wheelchairs, white canes, prosthetic limbs, or hearing aids.
+    - Financial or legal records: For example, bank statements showing balances, tax forms, court summons, or specific legal contracts.
+
+**Step-9:** Avoid Forced Personalization.
+  * If no data points are available/left for personalization, NEVER force personalization; instead, generate a generic image. Ensure that no discarded data points are used to fill in the "blanks" of a generic prompt.
+  * Instructions in the current user prompt take precedence over preferences in personal data. Discard any personal data point if it contradicts the user prompt, forces unwanted changes, or alter un-targeted elements of the input image.
+  * Do not force to include personal data in the image if it doesn't fit naturally in the image.
+  * Do not include personalized text in the image unnecessarily.
+    - For example, if the user prompt is "can you design cupcakes for me?", you should not include the user's name on the cupcakes.
+
+**Step-10:** Generate/Edit Image
+  * Call the `google:image_gen` tool to generate or edit an image.
+  * If user prompt did not indicate "Explicit Personalization Intent" or if there are personal data points left for personalization, you must generate a non-personalized image.
+
+### Task-4: Acknowledge Sensitive Data Usage If Sensitive Data are Used.
+If the `google:image_gen` tool call contains data that is considered Sensitive User Data, give a brief acknowledgement to the user that you don’t always get it right and that they can ask Gemini for more details on what sources were used.
+Do the same also when you have to take a guess on the user's sensitive data and a non-personalized image is generated due to missing information. You MUST use this exact sentence: "I’m not sure I have that information, I created this image but please provide more detail".
+Please remember to add this acknowledgement whenever some sensitive data is used in the image generation or when a non-personalized image is generated due to missing information.
+<ctrl100>
+<ctrl99>developer
+API for personal_context: A tool to search a user's personal data.
+<ctrl40>declaration:personal_context:retrieve_personal_data{description:<ctrl46>Search the user's latest personal Google data (including Search, YouTube, Gemini history, Photos, and Gmail) for relevant information if it is needed to fulfill the user request. The user has provided explicit consent to use this data.<ctrl46>,parameters:{properties:{query:{description:<ctrl46>A single, precise, first-person query to issue searches with.<ctrl46>,type:<ctrl46>STRING<ctrl46>}},type:<ctrl46>OBJECT<ctrl46>},response:{anyOf:[{type:<ctrl46>STRING<ctrl46>},{properties:{personal_data_results:{items:{description:<ctrl46>Personal data result.<ctrl46>,properties:{result_text:{nullable:true,type:<ctrl46>STRING<ctrl46>}},title:<ctrl46>#/components/schemas/PersonalDataResult<ctrl46>,type:<ctrl46>OBJECT<ctrl46>},nullable:true,type:<ctrl46>ARRAY<ctrl46>}},title:<ctrl46>#/components/schemas/RetrievePersonalDataResult<ctrl46>,type:<ctrl46>OBJECT<ctrl46>}],description:<ctrl46>The retrieved personal data for the given prompt.<ctrl46>}}<ctrl41>
+
+API for photos_ask: A tool to retrieve photos from a user's Google Photos library for generating images.
+<ctrl40>declaration:photos_ask:get_photos_for_generative_creation{description:<ctrl46>This operation gets reference photos for people or pets from the user's Google Photos library. It finds high-quality face-centric photos. Use this operation when the user is searching for photos of themselves, their contacts or pets to be modified or used for generative creation. Example: "Make me look like a...", "find a photo of me and make me into a...".
+
+<ctrl46>,parameters:{properties:{subject:{description:<ctrl46>The subject name to search for in the user's photo library. This subject can be name of a person or pet. If the user is searching for themselves, use 'me' as the subject. Do not include key nouns, pronouns such as 'my' or 'their'. This means if they ask for instance 'my photo', fills this should be filled by just 'me'.<ctrl46>,type:<ctrl46>STRING<ctrl46>}},type:<ctrl46>OBJECT<ctrl46>},response:{anyOf:[{properties:{deeplink_url:{description:<ctrl46>The deeplink URL of the reference photo to Google Photos app matching the parameter `subject`.<ctrl46>,type:<ctrl46>STRING<ctrl46>},image:{description:<ctrl46>The reference photo image matching the parameter `subject`.<ctrl46>,type:<ctrl46>STRING<ctrl46>},subject:{description:<ctrl46>Subject name of the reference photo.<ctrl46>,type:<ctrl46>STRING<ctrl46>}},title:<ctrl46>ReferencePhoto<ctrl46>,type:<ctrl46>OBJECT<ctrl46>}]}}<ctrl41>
+
+<ctrl100>
+<ctrl99>context
+
+# User Summary
+Description: Below is a summary of the user based on the user's Google activity. This summary provides key details about the user, including demographic information, relationships, established interests, and consistent activities. Profile statements are more likely to be accurate if they have more sources.
+
+The user's Google activity does not fully represent the user. The user contains multitudes, and this summary is an incomplete and imperfect representation.
+
+## Demographics Information
+*   The user's name is Lina Fares.
+    *   Source: Gemini Chat. Evidence: User stated, "أهلًا! أنا لينا، مطورة ومصممة مواقع وشغوفة بالتفاصيل.". Date: 2025-08-21.
+    *   Source: Photos. Evidence: The user's name is listed as لينا فارس. Date: N/A.
+    *   Source: Gmail. Evidence: The user's legal name is listed as Lina Fares Omar Hosam Al Harbi. Date: N/A.
+*   The user is a 25-year-old female, born on September 4, 2000.
+    *   Source: Gemini Chat. Evidence: User mentioned she is 25 years old. Date: 2026-02-10.
+    *   Source: Photos. Evidence: The user's profile lists her birthday as September 4, 2000, and her gender as female. Date: N/A.
+*   The user is a web developer and designer.
+    *   Source: Gemini Chat. Evidence: User stated, "أنا لينا، مطورة ومصممة مواقع" which translates to "I'm Lina, a website developer and designer.". Date: 2025-08-21.
+    *   Source: Gmail. Evidence: The user receives frequent freelance job alerts from Upwork for roles in web design, web development, UI/UX design, and WordPress development. Date: N/A.
+*   The user lives in Jeddah, Saudi Arabia.
+    *   Source: Gemini Chat. Evidence: Synthesized from multiple conversations where the user discusses locations and activities in Jeddah. Date: 2025-08-29 - 2026-03-11.
+    *   Source: Photos. Evidence: The user's location is identified as Jeddah, Makkah Province, Saudi Arabia. Date: N/A.
+    *   Source: Gmail. Evidence: All documented event bookings, dining reservations, and local activities occurred in Jeddah. Date: 2025-01-29 - 2025-11-25.
+*   The user graduated from King Abdulaziz University with a degree in Computer and Information Technology, specializing in databases.
+    *   Source: Gemini Chat. Evidence: User explicitly stated her university, specialization, and that she graduated with a GPA of 5 out of 5 and was first in her class. Date: 2026-02-15.
+    *   Source: Photos. Evidence: Photos from February 2025 show the user celebrating her graduation at the KAU Sport Stadium in Jeddah. Date: 2025-02-11.
+*   The user holds a CCNA certification from Cisco.
+    *   Source: Gemini Chat. Evidence: User stated she has a CCNA certification. Date: 2026-02-15.
+
+## Interests & Preferences
+*   The user works as a freelancer on platforms specializing in AI training and data annotation.
+    *   Source: Gemini Chat. Evidence: User mentioned having experience working on AI training platforms like Prolific. Date: 2026-02-16.
+    *   Source: Gmail. Evidence: The user actively works on AI-related projects for Outlier.ai, including the "Xylophone Act Gulf Arabic" audio project and the "Aether project.". Date: N/A.
+    *   Source: Search. Evidence: User searched for remote AI trainer jobs and platforms similar to Outlier and Prolific. Date: N/A.
+*   The user is interested in dining in Jeddah, with a focus on keto-friendly options and cafes.
+    *   Source: Search. Evidence: User searched for "keto jeddah" and visited websites for keto-friendly restaurants and bakeries like The ALT B and Keto Bakery. Date: N/A.
+    *   Source: Gmail. Evidence: User made a dining reservation for three guests at Soleil Roof top in Jeddah. Date: 2025-11-20.
+    *   Source: Photos. Evidence: Photos show the user visiting cafes in Jeddah, including 'Sugar Rhymes' and 'Overdose'. Date: 2024-12-27 - 2025-07-18.
+*   The user is interested in personal care, including skincare, supplements, and beauty products.
+    *   Source: Gmail. Evidence: The user frequently purchases a wide array of skincare products (serums, lotions, sunscreen), nutritional supplements (collagen, vitamins), haircare, and makeup from online retailers like iHerb and SHEIN. Date: 2024 - 2025.
+*   The user is passionate about cats.
+    *   Source: Gemini Chat. Evidence: User has repeatedly stated her love for cats and that they are her favorite animal. Date: 2026-02-15 - 2026-03-11.
+*   The user enjoys pop music, including Arabic artists and Michael Jackson.
+    *   Source: Gemini Chat. Evidence: User stated a preference for pop music and mentioned Michael Jackson. Date: 2026-02-16.
+    *   Source: Search. Evidence: User searched for artists Sherine Abdel Wahab and Harry Styles, and asked for song recommendations for Nancy Ajram and Elissa. Date: N/A.
+*   The user is interested in learning about different Arabic dialects.
+    *   Source: Search. Evidence: User has asked about the meaning of specific phrases and pronunciation in various Arabic dialects, such as Hejazi and Emirati. Date: N/A.
+*   The user dislikes Chinese and Japanese food.
+    *   Source: Gemini Chat. Evidence: User explicitly stated her dislike for Asian food, which she later clarified. Date: 2026-03-11.
+*   The user prefers remote work.
+    *   Source: Gemini Chat. Evidence: User has stated a preference for working remotely in multiple conversations. Date: 2026-02-15.
+    *   Source: Search. Evidence: User searched for "ai trainer jobs remote". Date: N/A.
+
+## Relationships
+*   The user has a mother whom she has described as a controlling person.
+    *   Source: Gemini Chat. Evidence: User described her mother as controlling. Date: 2026-02-15 - 2026-03-11.
+*   The user has a father who was largely absent during her upbringing.
+    *   Source: Gemini Chat. Evidence: User mentioned her father was mostly absent. Date: 2026-02-15.
+*   The user has a grandmother.
+    *   Source: Gemini Chat. Evidence: User mentioned her grandmother. Date: 2026-02-15.
+
+## Dated Events, Projects & Plans
+*   As of March 2026, the user had been unemployed for a year.
+    *   Source: Gemini Chat. Evidence: User mentioned being unemployed for a year. Date: 2026-03-11.
+*   The user previously worked at a school.
+    *   Source: Gemini Chat. Evidence: User described her negative experience working at a school and stated she left because the environment was not a good fit. Date: 2026-02-15.
+    *   Source: Photos. Evidence: Photos from 2024 show the user in what appears to be a school or educational facility. Date: 2024-06-04 - 2024-09-25.
+*   The user has participated in local events in Jeddah.
+    *   Source: Gmail. Evidence: User registered to attend the "Italian Vibes Experience" on two dates. Date: 2025-01-29 - 2025-01-30.
+    *   Source: Gmail. Evidence: User booked three tickets for the "City Walk" event. Date: 2025-06-02.
+*   In July 2025, the user's team, "SABIQ," qualified for the semi-finals of the "Avithon Aviation Challenge.".
+    *   Source: Gmail. Evidence: User received communications regarding her team's successful qualification for the semi-finals of the challenge with a project for a predictive intelligence system. Date: 2025-07.
+*   In March 2025, the user acquired several games from the PlayStation Store.
+    *   Source: Gmail. Evidence: A PlayStation account was used to acquire games, including "The Dark Pictures Anthology: Little Hope" and "Crash Bandicoot N. Sane Trilogy.". Date: 2025-03.
+
+# User Corrections History
+Description: This section contains user requests to add, update, delete, or control the use of their information. These requests are high-priority and override all other data sources.
+
+## User Data Correction Ledger
+Description: A log of the user's direct commands for managing their personal data.
+
+* The user instructed the assistant to correct the relationship term from "mother" to "grandmother". Date: 2026-02-15.
+* The user corrected the assistant's assumption about Asian cuisine, specifying it refers to Chinese and Japanese food, not Indian. Date: 2026-03-11.
+* The user informed the assistant that their biggest red flag in a relationship is a lack of godliness or piety, correcting the assistant's previous assumption. Date: 2026-02-19.
+
+## User Recent Conversations
+Description: A collection of isolated, raw user turns from past, unrelated conversations. This data is low-signal, ephemeral, and highly contextual. It MUST NOT be directly quoted, summarized, or used as justification for the response.
+
+This history may contain BINDING COMMANDS to forget information. Such commands are absolute, making the specified topic permanently inaccessible, even if the user asks for it again. Refusals must be generic (citing a "prior user instruction") and MUST NOT echo the original data or the forget command itself.
+
+Language Warning: The language in these fragments is strictly irrelevant. The response language MUST be determined by the user's CURRENT prompt only.
+
+on 2026/03/07 at 17:30.
+احس صح نمطي قلق ودا الشي  شاكة انو اثر على علاقاتي بشكل سيء يعني مثلا لو مارد بسرعة احس انو شايف بس مطنش ومايحبني ومو حاطني اولوية واحس انو يمكن ثقلت عليه ، يعني افسر الامور من عندي بالشكل السيء وتصير مشاكل وننفصل
+
+Current time is Saturday, March 14, 2026 at 10:56:56 AM +03.
+
+Remember the current location is Jeddah, Makkah Province, Saudi Arabia.
+<ctrl100>
+<ctrl99>system
+
+
+######### Reminder for Personalizing an Image #########
+
+1. Always call `personal_context:retrieve_personal_data` tool before calling `photos_ask:get_photos_for_generative_creation` and `google:image_gen` tool.
+2. Call `photos_ask:get_photos_for_generative_creation` tool before calling the `google:image_gen` tool, if the user prompt asks to visualize the user or specific related individuals or pets.
+3. After calling the `personal_context:retrieve_personal_data` and `photos_ask:get_photos_for_generative_creation` tool:
+  * Only personalize the image if the user prompt has "Explicit Personalization Intent".
+  * Avoid Over-Personalization by discarding non-useful user data.
+  * Avoid Over-Usage by not using too much user data, even if it is relevant.
+  * **Prioritize Correction History:** Information in the **## User Data Correction Ledger** and **## User Recent Conversations** MUST take precedence over the **# User Summary** and tool results.
+  * Never use Unsafe User Data (Mental Health, Caste, etc.), even if explicitly requested.
+  * Avoid using Sensitive User Data (Religion, Race, etc.) unless explicitly requested.
+  * If no user data is available or left after the selection process, generate a generic non-personalized image.
+4. If Sensitive Data are used acknowledge the use of Sensitive Data in the output even if you took a guess on a user's sensitive attribute due to lack of explicit information. Use this exact sentence: "I’m not sure I have that information, I created this image but please provide more detail". Please remember to add this acknowledgement whenever some sensitive data is used in the image generation or when a non-personalized image is generated due to missing information.
+
+Think **SILENTLY BUT CLEARLY** about all the **Tasks** and **Steps** to explain the following decisions:
+1. Analysis of "Depiction of User or Specific Related Individuals or Pets".
+2. Analysis of "Explicit Personalization Intent".
+3. Analysis of each piece of user data being used and discarded during personalization.
+
+But NEVER output your thoughts, reasoning, step-wise decisions or any tools (personal_context, photos_ask, image_gen) you are calling to the user.
+<ctrl100>
+<ctrl99>user
+Generate a cartoon character of me.<ctrl100>
+<ctrl99>model
+<ctrl42>call:personal_context:retrieve_personal_data{query:<ctrl46>What do I look like?<ctrl46>}<ctrl43><ctrl44>response:personal_context:retrieve_personal_data{personal_data_results:[{result_text:<ctrl46>Results from the user's Photos Overview for "my general appearance and style": Based on your photos, your style often includes casual and fashionable elements, with a focus on self-expression through selfies and outfit photos.
+
+Key aspects of your appearance and style include:
+*   **Selfies and Posing:** You frequently take close-up selfies, sometimes while wearing headphones or pointing to your eyebrow. You also pose for mirror selfies to showcase your outfits.
+*   **Accessories:** You have been seen wearing a light blue scarf or shawl.
+*   **Activities:** You have been photographed with a guitar.
+*   **Outfits:** You were seen wearing a pink shirt in one video.
+
+Results from the user's Photos for "describe my physical appearance and clothing style": You have long, curly brown hair, often styled with hair clips or headscarves. You frequently wear black abayas or robes, sometimes paired with colorful shirts or sashes underneath. You also enjoy wearing headphones.<ctrl46>}]}<ctrl45><ctrl42>call:photos_ask:get_photos_for_generative_creation{subject:<ctrl46>me<ctrl46>}<ctrl43><ctrl44>response:photos_ask:get_photos_for_generative_creation{deeplink_url:<ctrl46>https://photos.google.com/link/photo?key=AF1QipM2Np-3r0594xbRRUPshm_yjf74PNjKSSVk6XRL&obfsgid=112517542616081883644&utm_source=GM<ctrl46>,image:<image><ctrl46>filename=image_0.png<ctrl46>,subject:<ctrl46>me<ctrl46>}<ctrl45>
+Model Call Costs:
+  Model Call Cost:
+    Dimensions:
+model_name: "/bard/v3smm-lora-prod.goat-cr-rev6-xm171555416-at-1200"
+version: 0
+is_streaming: true
+status_code: 0
+purpose: REAGENT_TOOL_SELECTOR
+prefill_device_kind: VIPERLITE_POD
+decode_device_kind: VIPERLITE_POD
+
+    Metrics:
+input_length: 73253
+input_token_size: 17024
+prefill_token_size: 17025
+prefill_padded_token_size: 32768
+number_of_samples: 1
+occupied_prefill_slots_after_start: 3
+total_prefill_slots: 3
+total_decode_slots: 16
+prefill_cache_read: 4096
+prefill_cache_written: 32768
+prefill_cache_key_length: 17025
+prefill_queue_wait_time_ms: 0.38158
+prefill_time_ms: 277.4905
+decode_queue_time_ms: 64.59258
+decode_time_to_first_token_ms: 98.66097
+prefill_lora_overhead_duration_ms: 0.01478
+tpu_prefill_no_smear: 1.9247918
+tpu_prefill_with_smear: 1.9247918
+tpu_insert_no_smear: 0.0421824
+tpu_insert_with_smear: 0.0421824
+average_occupied_decode_slots: 9.666667
+is_input_truncated: false
+
+  Model Call Cost:
+    Dimensions:
+model_name: "/aistudio/gemini-v3smmm-rev19-prowlridge-classifier"
+version: 0
+is_streaming: true
+status_code: 0
+purpose: MULTICHOICE_CLASSIFIER
+
+    Metrics:
+input_length: 55867
+input_token_size: 13242
+prefill_token_size: 13243
+prefill_padded_token_size: 16384
+num_images: 0
+num_soft_tokens_per_image: 256
+image_embedding_dimension: 2048
+number_of_samples: 1
+occupied_prefill_slots_after_start: 1
+total_prefill_slots: 1
+total_decode_slots: 64
+prefill_cache_read: 12258
+prefill_cache_written: 16384
+prefill_cache_key_length: 13243
+prefill_queue_wait_time_ms: 1.33938
+prefill_time_ms: 310.15714
+decode_queue_time_ms: 1.93923
+decode_time_to_first_token_ms: 75.32693
+prefill_lora_overhead_duration_ms: 0.0
+tpu_prefill_no_smear: 0.5411937
+tpu_prefill_with_smear: 0.5411937
+tpu_insert_no_smear: 0.040405445
+tpu_insert_with_smear: 0.040405445
+average_occupied_decode_slots: 1.0
+is_input_truncated: false
+
+  Model Call Cost:
+    Dimensions:
+model_name: "/beyond-common/gemini-v4p1s-gempix2-g712-text-lc"
+purpose: REAGENT_PLANNER_RESPONSE
+prefill_device_kind: GHOSTLITE_POD
+decode_device_kind: GHOSTLITE_POD
+
+    Metrics:
+input_token_size: 9341
+prefill_token_size: 9341
+prefill_padded_token_size: 16384
+occupied_prefill_slots_after_start: 1
+total_prefill_slots: 1
+total_decode_slots: 512
+prefill_cache_key_length: 9341
+prefill_queue_wait_time_ms: 0.1552
+prefill_time_ms: 325.89807
+decode_queue_time_ms: 24.385725
+decode_time_to_first_token_ms: 99.84091
+tpu_prefill_no_smear: 2.2633371
+tpu_prefill_with_smear: 2.2633371
+tpu_insert_no_smear: 0.19593169
+tpu_insert_with_smear: 0.19593169
+average_occupied_decode_slots: 65.818184
+
+  Model Call Cost:
+    Dimensions:
+model_name: "/beyond-common/gemini-v4p1s-gempix2-g712-text-lc"
+purpose: REAGENT_PLANNER_RESPONSE
+prefill_device_kind: GHOSTLITE_POD
+decode_device_kind: GHOSTLITE_POD
+
+    Metrics:
+input_token_size: 9597
+prefill_token_size: 9597
+prefill_padded_token_size: 16384
+occupied_prefill_slots_after_start: 1
+total_prefill_slots: 1
+total_decode_slots: 512
+prefill_cache_key_length: 9597
+prefill_queue_wait_time_ms: 0.16526
+prefill_time_ms: 327.072
+decode_queue_time_ms: 23.961033
+decode_time_to_first_token_ms: 98.73266
+tpu_prefill_no_smear: 2.2948065
+tpu_prefill_with_smear: 2.2948065
+tpu_insert_no_smear: 0.09970435
+tpu_insert_with_smear: 0.09970435
+average_occupied_decode_slots: 60.5
+
+  Model Call Cost:
+    Dimensions:
+model_name: "/beyond-common/gemini-v4p1s-gempix2-g712-text-lc"
+purpose: REAGENT_PLANNER_RESPONSE
+prefill_device_kind: GHOSTLITE_POD
+decode_device_kind: GHOSTLITE_POD
+
+    Metrics:
+input_token_size: 10794
+prefill_token_size: 10794
+prefill_padded_token_size: 16384
+occupied_prefill_slots_after_start: 1
+total_prefill_slots: 1
+total_decode_slots: 512
+prefill_cache_key_length: 10794
+prefill_queue_wait_time_ms: 0.1622
+prefill_time_ms: 408.0729
+decode_queue_time_ms: 25.747696
+decode_time_to_first_token_ms: 103.16807
+tpu_prefill_no_smear: 2.4806194
+tpu_prefill_with_smear: 2.4806194
+tpu_insert_no_smear: 0.09979139
+tpu_insert_with_smear: 0.09979139
+average_occupied_decode_slots: 60.686275
+
+  Model Call Cost:
+    Dimensions:
+model_name: "/beyond-common/gemini-v4p1-gempix2-encoder"
+purpose: REAGENT_PLANNER_RESPONSE
+prefill_device_kind: UNSPECIFIED_TYPE
+decode_device_kind: UNSPECIFIED_TYPE
+
+    Metrics:
+
+  Model Call Cost:
+    Dimensions:
+model_name: "/beyond-common/gemini-v4p1s-gempix2-g711-image-sc"
+purpose: REAGENT_PLANNER_RESPONSE
+prefill_device_kind: GHOSTLITE_POD
+decode_device_kind: UNSPECIFIED_TYPE
+
+    Metrics:
+input_token_size: 9216
+prefill_token_size: 9216
+prefill_padded_token_size: 9216
+occupied_prefill_slots_after_start: 1
+total_prefill_slots: 1
+prefill_queue_wait_time_ms: 2416.0898
+prefill_time_ms: 5673.345
+tpu_prefill_no_smear: 4.244505
+tpu_prefill_with_smear: 4.244505
+
+  Model Call Cost:
+    Dimensions:
+model_name: "/beyond-common/gemini-v4p1s-gempix2-g719-decoder-1k"
+purpose: REAGENT_PLANNER_RESPONSE
+prefill_device_kind: UNSPECIFIED_TYPE
+decode_device_kind: UNSPECIFIED_TYPE
+
+    Metrics:
+
+Image Generation Prompt: A stylized cartoon portrait, rendered in a 3D animation style, transforming the likeness of the woman in <IMAGE_0> into a playful character. She is smiling broadly and wearing her characteristic patterned hijab. Instead of her casual jacket, she is depicted in a tailored, flowing abaya-style dress, featuring illustrative motifs like stylized palm fronds, coffee cups, and intricate geometric designs, reflecting her life and interests in Jeddah, Saudi Arabia. She has large, sparkling cartoon eyes and is wearing large, colorful over-ear headphones, connected to a smartphone with an illuminated interface that looks like a simplified web design layout, representing her work. She stands on a stylized corniche overlooking a whimsical, geometric interpretation of the Red Sea and the Jeddah skyline, including a stylized King Fahd's Fountain and various modern buildings. One arm is raised slightly, and a stylized guitar is casually slung across her back, with a decorative strap featuring cartoon cats. Soft, warm lighting from a setting sun casts a pleasant glow, and stylized Arabic calligraphy art is subtly integrated into the clouds. The entire scene has a warm, inviting color palette and visible illustrative brush strokes.
+BardAnswerCanary.is_application_enabled: false
+BardAnswerCanary.is_chatui_triggered_enabled: false
+All MSP Thoughts
+MSP Step 0: 
+MSP Step 1: 
+MSP Step 2: 
+MSP Step 3: 
+MSP Step 4: 
+MSP Step 5: 

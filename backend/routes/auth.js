@@ -1,72 +1,54 @@
 
 const express = require("express");
-
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
+const { requireAuth, requireRole } = require("../middleware/auth");
 
 const router = express.Router();
-
 const USERS_FILE = path.join(__dirname, "../data/users.json");
 
 require("dotenv").config();
 const JWT_SECRET = process.env.JWT_SECRET;
 const FLASK_HOST_NAME = process.env.FLASK_HOST_NAME;
 
-// Wake up the Flask API silently
-fetch(`${FLASK_HOST_NAME}/ping`)
-  .then(res => console.log("Flask server warmed up."))
-  .catch(err => console.warn("Flask wake-up failed", err));
+function getJwtSecret() {
+  if (!JWT_SECRET) throw new Error("JWT_SECRET is not set");
+  return JWT_SECRET;
+}
+
+// Wake up the Flask API silently (best-effort)
+if (FLASK_HOST_NAME) {
+  fetch(`${FLASK_HOST_NAME}/ping`)
+    .then(() => console.log("Flask server warmed up."))
+    .catch((err) => console.warn("Flask wake-up failed", err));
+}
 
 function getAllUsers() {
   const data = fs.readFileSync(USERS_FILE, "utf-8");
   return JSON.parse(data);
 }
 
-function saveAllUsers(users) {
-  fs.writeFileSync(USERS_FILE, JSON.stringify(users, null, 2), "utf-8");
+// OTP storage (hashed) with short expiry
+const otpByUsername = new Map(); // username -> { otpHash, expiresAtMs, attemptsLeft }
+
+function generateOtp() {
+  return crypto.randomInt(0, 1000000).toString().padStart(6, "0");
 }
 
-// Original plain passwords
-const plainPasswords = {
-  tech_user1: "T3ch@8Lxvr99@123",
-  supervisor1: "sup@S#p3rV330rB8", 
-  ops_manager: "Ops@O220ps@MN789",
-};
-
-// دالة لتشفير كلمات المرور عند تشغيل السيرفر
-async function hashPasswords() {
-  let users = getAllUsers();
-  let modified = false;
-
-  for (let user of users) {
-    const plainPassword = plainPasswords[user.username];
-
-    if (plainPassword && !user.password.startsWith("$2a$")) {
-      const hashed = await bcrypt.hash(plainPassword, 12);
-      user.password = hashed;
-      modified = true;
-    }
-  }
-
-  if (modified) {
-    saveAllUsers(users);
-    console.log("Passwords hashed and users.json updated.");
-  }
+function hashOtp(otp) {
+  return crypto.createHash("sha256").update(otp).digest("hex");
 }
-hashPasswords();
 
-// رمز OTP ثابت
-const FIXED_OTP = "1290";
-
-// تخزين OTP مؤقت 
-const userOtpMap = new Map();
-
-// تسجيل الدخول
+// تسجيل الدخول (username+password) -> returns short-lived OTP token
 router.post("/login", async (req, res) => {
   try {
     const { username, password } = req.body;
+    if (!username || !password) {
+      return res.status(400).json({ message: "username and password are required" });
+    }
 
     // البحث عن المستخدم
     const users = getAllUsers();
@@ -80,24 +62,25 @@ router.post("/login", async (req, res) => {
       return res.status(401).json({ message: "كلمة المرور غير صحيحة" });
     }
 
-    // استخدام رمز OTP ثابت
-    const otp = FIXED_OTP;
+    const otp = generateOtp();
+    otpByUsername.set(user.username, {
+      otpHash: hashOtp(otp),
+      expiresAtMs: Date.now() + 5 * 60 * 1000,
+      attemptsLeft: 5
+    });
 
-    // حفظ OTP مؤقتًا
-    userOtpMap.set(user.username, otp);
+    // NOTE: still printed to console because there is no delivery channel configured.
+    console.log(`OTP for ${username}: ${otp}`);
 
-    console.log(`رمز التحقق للمستخدم ${username} هو: ${otp}`); // فقط للعرض في الكونسول
-
-    // إنشاء توكن JWT
-    const token = jwt.sign(
-      { id: user.id, username: user.username, role: user.role },
-      JWT_SECRET,
-      { expiresIn: "1h" }
+    const otpToken = jwt.sign(
+      { id: user.id, username: user.username, role: user.role, stage: "otp" },
+      getJwtSecret(),
+      { expiresIn: "10m" }
     );
 
     res.json({
       message: "تم تسجيل الدخول بنجاح. يرجى إدخال رمز التحقق.",
-      token,
+      otpToken,
       role: user.role,
       username: user.username
     });
@@ -122,31 +105,49 @@ router.post("/verify-otp", (req, res) => {
 
     let decoded;
     try {
-      decoded = jwt.verify(token, JWT_SECRET);
+      decoded = jwt.verify(token, getJwtSecret());
     } catch {
       return res.status(401).json({ message: "توكن غير صالح أو منتهي" });
     }
 
     const { username } = decoded;
+    if (decoded.stage !== "otp") {
+      return res.status(401).json({ message: "توكن غير صالح" });
+    }
     const sentOtp = req.body.otp;
 
     if (!sentOtp) {
       return res.status(400).json({ message: "يرجى إرسال رمز التحقق" });
     }
 
-    const savedOtp = userOtpMap.get(username);
-
-    if (!savedOtp) {
+    const otpEntry = otpByUsername.get(username);
+    if (!otpEntry) {
       return res.status(400).json({ message: "رمز التحقق غير موجود أو منتهي" });
     }
+    if (Date.now() > otpEntry.expiresAtMs) {
+      otpByUsername.delete(username);
+      return res.status(400).json({ message: "رمز التحقق غير موجود أو منتهي" });
+    }
+    if (otpEntry.attemptsLeft <= 0) {
+      otpByUsername.delete(username);
+      return res.status(429).json({ message: "محاولات كثيرة. حاول لاحقاً" });
+    }
 
-    if (sentOtp !== savedOtp) {
+    const sentHash = hashOtp(String(sentOtp));
+    if (sentHash !== otpEntry.otpHash) {
+      otpEntry.attemptsLeft -= 1;
       return res.status(401).json({ message: "رمز التحقق غير صحيح" });
     }
 
-    userOtpMap.delete(username);
+    otpByUsername.delete(username);
 
-    res.json({ message: "تم التحقق من رمز التحقق بنجاح" });
+    const accessToken = jwt.sign(
+      { id: decoded.id, username: decoded.username, role: decoded.role, stage: "access" },
+      getJwtSecret(),
+      { expiresIn: "1h" }
+    );
+
+    res.json({ message: "تم التحقق من رمز التحقق بنجاح", token: accessToken });
   } catch (err) {
     console.error("خطأ أثناء التحقق من OTP:", err);
     res.status(500).json({ message: "حدث خطأ في الخادم" });
@@ -154,10 +155,16 @@ router.post("/verify-otp", (req, res) => {
 });
 
 // GET users by role
-router.get("/by-role/:role", (req, res) => {
+router.get(
+  "/by-role/:role",
+  requireAuth({ allowStages: ["access"] }),
+  requireRole(["مشرف صيانة", "مدير عمليات"]),
+  (req, res) => {
   const roleName = req.params.role;
   const users = getAllUsers();
-  const filtered = users.filter((u) => u.role === roleName);
+  const filtered = users
+    .filter((u) => u.role === roleName)
+    .map((u) => ({ id: u.id, username: u.username, role: u.role }));
   res.json(filtered);
 });
 

@@ -1,6 +1,7 @@
 const express = require("express");
 const fs = require("fs");
 const path = require("path");
+const { requireRole } = require("../middleware/auth");
 
 const router = express.Router();
 const TASKS_FILE = path.join(__dirname, "../data/tasks.json");
@@ -19,8 +20,13 @@ function saveAllTasks(tasks) {
 // GET /api/tasks → returns all tasks
 router.get("/", (req, res) => {
     try {
+        const role = req.user?.role;
+        const username = req.user?.username;
         const tasks = getAllTasks();
-        res.json(tasks);
+        if (role === "مشرف صيانة" || role === "مدير عمليات") {
+            return res.json(tasks);
+        }
+        return res.json(tasks.filter((t) => t.technician === username));
     } catch (err) {
         console.error("Error reading tasks:", err);
         res.status(500).json({ message: "Failed to load tasks" });
@@ -30,6 +36,12 @@ router.get("/", (req, res) => {
 // GET /api/user/:username → returns all tasks for the specified user
 router.get('/user/:username', (req, res) => {
     const username = req.params.username;
+    const requesterRole = req.user?.role;
+    const requesterUsername = req.user?.username;
+
+    if (requesterRole !== "مشرف صيانة" && requesterRole !== "مدير عمليات" && requesterUsername !== username) {
+        return res.status(403).json({ message: "Forbidden" });
+    }
 
     fs.readFile(TASKS_FILE, 'utf8', (err, data) => {
         if (err) return res.status(500).json({ message: 'Failed to load tasks.' });
@@ -48,6 +60,14 @@ router.put('/complete/:id', (req, res) => {
     const taskIndex = tasks.findIndex((t) => t.id?.toString() === taskId);
     if (taskIndex === -1) return res.status(404).json({ error: 'Task not found' });
 
+    const requesterRole = req.user?.role;
+    const requesterUsername = req.user?.username;
+    const task = tasks[taskIndex];
+
+    if (requesterRole !== "مشرف صيانة" && requesterRole !== "مدير عمليات" && task.technician !== requesterUsername) {
+        return res.status(403).json({ message: "Forbidden" });
+    }
+
     tasks[taskIndex].status = "تم الإنجاز";
     saveAllTasks(tasks);
     res.json({ success: true, task: tasks[taskIndex] });
@@ -55,7 +75,7 @@ router.put('/complete/:id', (req, res) => {
 
 
 // POST /api/tasks → add a new task
-router.post("/", (req, res) => {
+router.post("/", requireRole(["مشرف صيانة", "مدير عمليات"]), (req, res) => {
     try {
         const { technician, facility, fault, severity, action } = req.body;
 
