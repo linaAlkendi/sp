@@ -2,19 +2,19 @@
   {
     "id": 1,
     "username": "tech_user1",
-    "password": "$2b$12$RkX0./a11jZfpWOtr4/laONJJPStD7pieR48LrLG2GrT0/zEMBlCW",
+    "password": "$2b$12$SfZcm3tbYvweQihwOWwfzORLZw0VbEXoBYP8wCod7akCM7sYKdW5O",
     "role": "فني"
   },
   {
     "id": 2,
     "username": "supervisor1",
-    "password": "$2b$12$M7PLcxTY3.SLBTg2sdrYEufgUtNG0PTYnfPZyTBvWmWMja2CXxn3K",
+    "password": "$2b$12$dA4/q8IrxMAn5okttM6Q5OMdERsn.2IaOV66toB7huIMulAJzWEuG",
     "role": "مشرف صيانة"
   },
   {
     "id": 3,
     "username": "ops_manager",
-    "password": "$2b$12$G.oJE.nrozDUEAHxdWbZYe6TC/geC7Ff5eX6i4MFvNAjZWYwK6qli",
+    "password": "$2b$12$L5x/qAjHzexjblIWfteG.urZiuba6rkmR7x.6DC355VSSlUQyuvVa",
     "role": "مدير عمليات"
   }
 ]
