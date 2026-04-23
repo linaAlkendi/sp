@@ -20,6 +20,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // إعادة إرسال رمز التحقق (يمكن تعديلها لاحقاً)
   resendText.addEventListener("click", () => {
+    // TODO: Call a resend endpoint and throttle repeated attempts per username/device.
     messageBox.textContent = "تم إرسال رمز تحقق جديد إلى جوالك.";
     messageBox.className = "success-message";
     // هنا يمكن إضافة منطق لإعادة إرسال الرمز (اختياري)
@@ -27,7 +28,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // التحقق من الرمز
   checkBtn.addEventListener("click", async () => {
-    const otp = Array.from(inputs).map(input => input.value).join("");
+    const otp = Array.from(inputs).map((input) => input.value).join("");
 
     if (otp.length < inputs.length) {
       messageBox.textContent = "يرجى إدخال كامل رمز التحقق.";
@@ -38,7 +39,7 @@ document.addEventListener("DOMContentLoaded", function () {
     messageBox.textContent = "";
     messageBox.className = "";
 
-    // 🔒 Disable the button and show loading
+    // Disable the button and show loading
     checkBtn.disabled = true;
     checkBtn.innerText = "جاري التحقق...";
 
@@ -52,12 +53,13 @@ document.addEventListener("DOMContentLoaded", function () {
           "Content-Type": "application/json",
           "Authorization": `Bearer ${token}`
         },
-        body: JSON.stringify({ otp }),
+        body: JSON.stringify({ otp })
       });
 
       const data = await response.json();
 
       if (response.ok) {
+        // TODO: Store the verified access token separately from the OTP-stage token.
         messageBox.textContent = "تم التحقق بنجاح. جاري التوجيه...";
         messageBox.className = "success-message";
 

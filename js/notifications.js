@@ -4,10 +4,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const filterStatus = document.getElementById("filterStatus");
   const searchInput = document.getElementById("searchInput");
 
+  function snoozeNotification(notificationId) {
+    // TODO: Connect this stub to a backend endpoint and persist the snooze duration.
+    console.log("Snooze requested for notification:", notificationId);
+    window.alert("Snooze is still under construction.");
+  }
+
   fetch("http://localhost:3000/notifications")
     .then((res) => res.json())
     .then((notifications) => {
       function filterNotifications() {
+        // TODO: Add pagination once the notifications feed grows beyond a single screen.
         const severityFilter = filterType.value;
         const statusFilter = filterStatus.value;
         const searchTerm = searchInput.value.toLowerCase().trim();
@@ -55,10 +62,17 @@ document.addEventListener("DOMContentLoaded", () => {
         <h3>${notif.title}</h3>
         <p>${notif.description}</p>
         <span class="timestamp">🕒 ${notif.timestamp}</span>
+        <button class="snooze-btn" data-id="${notif.id ?? ""}" type="button">Snooze</button>
       </div>
     `;
 
           container.appendChild(card);
+        });
+
+        container.querySelectorAll(".snooze-btn").forEach((button) => {
+          button.addEventListener("click", () => {
+            snoozeNotification(button.dataset.id);
+          });
         });
       }
 
